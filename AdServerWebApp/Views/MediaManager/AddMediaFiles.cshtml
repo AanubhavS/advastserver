@@ -1,0 +1,287 @@
+﻿@{
+	ViewData["Title"] = "AddMediaFiles";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+	var showId = Context.Request.Query["showId"].ToString();
+	var lastSegment = Context.Request.Path.Value.Split("/").LastOrDefault();
+	var episodeId = lastSegment != null && lastSegment.All(char.IsDigit) ? lastSegment : null;
+	bool isEditMode = episodeId != null;
+}
+<style>
+
+	#moresetting:hover {
+		color: #3bacf8;
+		cursor: pointer;
+	}
+
+	#imageuploadbtn:hover {
+		background-color: var(--bs-primary);
+	}
+
+	.input-group .input-group-text {
+		background: #a4a8b5 !important;
+		border-radius: 5px 0 0 5px;
+		padding: 4px 10px !important;
+		font-size: 16px;
+	}
+
+	.form-control, .form-select {
+		padding: 4px 16px !important;
+	}
+
+	.dropdown-menu {
+		background-color: #3f4046;
+		color: #3bacf8;
+	}
+
+	.dropdown-item {
+		color: white;
+	}
+
+	#bannerPreview {
+		width: 100%;
+		height: 250px;
+		border: 2px dashed #ced4da;
+		border-radius: 8px;
+		padding: 10px;
+		text-align: center;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.upload-box {
+		width: 100%;
+		height: 200px;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		cursor: pointer;
+		text-align: center;
+		font-size: 18px;
+		border: 1px dashed grey;
+	}
+
+	.ck-editor__editable {
+		min-height: 150px; /* Adjust as needed */
+	}
+</style>
+<div class="container ">
+	<div class="d-flex justify-content-between align-items-center mb-2">
+		<h2 class="main_title mb-1 m-0" id="page-heading">Add Episode</h2>
+		@* <a href="/home/EpisodeList?showId=@Context.Request.Query["showId"]" class="btn btn-secondary">
+			<i class="bi bi-arrow-left me-1"></i> Back
+		</a> *@
+		<a href="javascript:history.back()" class="btn btn-secondary">
+			<i class="bi bi-arrow-left me-1"></i> Back
+		</a>
+
+	</div>
+		<div class=" card p-4">
+			<div class="row">
+				<div class="col-md-8">
+					<div class="row margin">
+						<input type="hidden" name="ShowId" id="ShowId" value="@showId" />
+						<input type="hidden" name="EpisodeId" id="EpisodeId" value="@episodeId" />
+
+						<div class="col-sm-4">
+							<label> File Name</label>
+							<div class="input-group input-group-sm mb-3">
+								<span class="input-group-text" id="upload" for="headerTextTop" style="cursor:pointer ">Upload</span>
+								<input type="text" name="filename" id="filename" readonly class="form-control bg-dark text-light " />
+
+							</div>
+						</div>
+						<div class="col-sm-4">
+							<label>Title</label>
+							<input type="text" class="form-control" name="title" id="title" />
+							<span class="text-danger" id="TitleError" style=""></span>
+						</div>
+						<div class="col-md-4">
+							<label>Add banner</label>
+							<input class="form-control mb-2" type="file" id="addBanner" accept="image/*" required>
+						</div>
+					</div>
+					<div class="row margin">
+						<div class="col-sm-12">
+							<label>Description</label>
+							<textarea id="editor" rows="2" cols="10"></textarea>
+							<span class="text-danger" id="DesError" style=""></span>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-4">
+					<label class="mb-2">Banner Preview</label>
+					<!-- Image preview box -->
+					<div id="bannerPreview">
+						<span class="text-muted">No image selected</span>
+					</div>
+				</div>
+			</div>
+			<hr />
+
+			<div class="row margin">
+				<h6 class="fw-bold"><span id="moresetting">More Episode Setting <i class="bi bi-chevron-down"></i></span></h6>
+				<div class="row d-none " id="more">
+					<div class="row margin">
+						<div class="col-sm-4">
+							<label> Season No</label>
+							<input type="number" class="form-control" name="SeasonNo" id="SeasonNo" />
+						</div>
+						<div class="col-sm-4">
+							<label> Episode No</label>
+							<input type="number" class="form-control" name="EpisodeNo" id="EpisodeNo" />
+						</div>
+						<div class="col-sm-4">
+							<label>Episode Link</label>
+							<input type="text" class="form-control" id="EpisodeLink" />
+						</div>
+					</div>
+					<div class="row margin mt-3">
+						<div class="col-sm-4">
+							<div class="row">
+								<label> Episode Type</label>
+								<div class="row mt-1">
+									<div class="col-sm-3">
+										<input type="radio" class="form-inline-check" id="full" name="EpisodeType" value="full" checked>
+										<label for="full">Full</label>
+									</div>
+									<div class="col-sm-3">
+										<input type="radio" class="form-inline-check" id="trailer" name="EpisodeType" value="trailer">
+										<label for="trailer">Trailer</label>
+									</div>
+									<div class="col-sm-3">
+										<input type="radio" class="form-inline-check" id="bonus" name="EpisodeType" value="bonus">
+										<label for="bonus">Bonus</label>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="col-sm-4">
+							<div class="row">
+								<label> Content</label>
+								<div class="row mt-1">
+									<div class="col-sm-3">
+										<input type="radio" class="form-inline-check" id="clean" name="content" value="clean" checked>
+										<label for="clean">Clean</label>
+									</div>
+									<div class="col-sm-3">
+										<input type="radio" class="form-inline-check" id="explicit" name="content" value="explicit">
+										<label for="explicit">Explicit</label>
+									</div>
+
+								</div>
+							</div>
+						</div>
+					</div>
+
+
+				</div>
+			</div>
+			<div class="mt-3 d-flex  justify-content-center align-items-center margin">
+				<button type="reset" class="btn btn-secondary" id="btnCancel">Reset</button>
+				<button type="button" class="btn btn-secondary mx-2 btn-custom btn-sm" style="padding: 10px 20px!important" id="Draft">Save as a draft</button>
+
+				<div class="btn-group btn-sm" style="padding: 2px 10px!important">
+					<button type="button" class="btn btn-primary btn-sm btn-custom clsUpdate" id="mainUpdate">Upload</button>
+					<button type="button" class="btn btn-primary btn-sm btn-custom dropdown-toggle dropdown-toggle-split" data-bs-toggle="dropdown" aria-expanded="false"></button>
+
+
+					<ul class="dropdown-menu">
+						<li><a class="dropdown-item" id="update">Upload</a></li>
+						<li><a class="dropdown-item" id="Future">Schedule Episode</a></li>
+					</ul>
+				</div>
+
+
+			</div>
+			<div class="d-flex  justify-content-center align-items-center margin">
+
+				<div class="btn-group btn-sm" style="padding: 2px 10px!important; margin-left:-3rem">
+
+					<input type="datetime-local" class="form-control date-time-css" style="display:none; width:220px" id="datepickerContainer">
+					<span class="text-danger" id="DateError" style=""></span>
+				</div>
+
+			</div>
+		</div>
+
+
+</div>
+<div class="modal fade model_lg" id="TextFileModificationModel" tabindex="-1" aria-labelledby="TextFileModificationModelLabel"
+	 aria-hidden="true" data-bs-backdrop="static">
+	<div class="modal-dialog modal-dialog-centered">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h1 class="modal-title fs-5" id="">Upload Files</h1>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+			</div>
+			<div class="modal-body">
+				<div class="row">
+					<div class="col-md-5">
+						<div class="upload-box d-flex flex-column align-items-center justify-content-center ">
+							<label for="fileUpload">
+								<i class="bi bi-cloud-upload fs-1" style="color: #174d69;"></i>
+								<span class="row algn-item-center" style="color:grey">Upload audio or video file</span>
+								<span class="image-requirements">Supported mp3, mp4</span>
+							</label>
+
+							<input type="file" id="fileUpload" hidden accept=".mp3, .mp4" />
+
+						</div>
+						<div id="fileError" class="text-danger d-none" style="font-size: 14px;">
+							Invalid file type. Please select an mp3 or mp4 file.
+						</div>
+					</div>
+					<div class="col-md-2 text-center align-self-center">
+						<h5>OR</h5>
+					</div>
+					<div class="col-md-5">
+						<div class="upload-box d-flex flex-column align-items-center justify-content-center mt-n5" id="selectaccount">
+							<i class="bi bi-file-earmark-text fs-1" style="color: #174d69;"></i>
+							<div class="row algn-item-center" style="color:grey"><p>Select from account</p></div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+		</div>
+	</div>
+</div>
+<div class="modal fade" id="fileSelectModal" tabindex="-1" aria-labelledby="fileSelectModalLabel" aria-hidden="true">
+	<div class="modal-dialog modal-xl modal-dialog-scrollable">
+		<div class="modal-content">
+
+			<div class="modal-header">
+				<h5 class="modal-title" id="fileSelectModalLabel">Media Manager</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+			</div>
+
+			<div class="modal-body">
+				<!-- Top Row: Search and Upload Buttons -->
+				<div class="d-flex justify-content-between align-items-center mb-3">
+					@* <input type="text" class="form-control w-25" placeholder="Search file name" id="fileSearchInput">
+ *@
+				</div>
+
+				<!-- File Table -->
+				<div class=" card p-4">
+					<table class="table table-bordered" id="fileTable">
+						<thead>
+							<tr>
+								<th>Media File</th>
+							</tr>
+						</thead>
+						<tbody id="fileTableBody">
+							<!-- Example Rows -->
+							
+							<!-- Add more rows dynamically if needed -->
+						</tbody>
+					</table>
+				</div>
+			</div>
+
+					</div>
+	</div>
+</div>
+<script src="~/assets/js/jslogics/addmediafiles.js"></script>
+

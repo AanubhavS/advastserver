@@ -1,0 +1,54 @@
+﻿@{
+    ViewData["Title"] = "Test Vast Version";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .hidden {
+        visibility: hidden;
+        height: 0;
+        overflow: hidden;
+    }
+
+    select.form-select,
+    select.form-select option {
+        background-color: #191b22;
+        color: white;
+    }
+</style>
+<div class="container text-center">
+    <h2 class="mb-4">🎵 Vast Version Player</h2>
+
+    <div class="d-flex justify-content-center align-items-center flex-wrap mb-3">
+        <div class="form-group mx-2" style="min-width: 200px;">
+            <label for="mediaType" class="form-label">Select Media Type:</label>
+            <select id="mediaType" class="form-select">
+                <option value="video">Video</option>
+                <option value="audio">Audio</option>
+            </select>
+        </div>
+
+        <div class="form-group mx-2" style="min-width: 200px;">
+            <label for="vastVersion" class="form-label">Select VAST Version:</label>
+            <select id="vastVersion" class="form-select">
+                <option value="2.0">VAST 2.0</option>
+                <option value="3.0">VAST 3.0</option>
+                <option value="4.0">VAST 4.0</option>
+            @*     <option value="4.1">VAST 4.1</option>
+                <option value="4.2">VAST 4.2</option>
+             *@
+         </select>
+        </div>
+
+        <button id="btnGetXml" class="btn btn-primary mx-2 align-self-end">Get XML & Play</button>
+    </div>
+
+    <div id="playerSection" class="text-center">
+        <video id="videoPlayer" width="640" min-height="360" controls style="display:none;" class="my-3"></video>
+        <audio id="audioPlayer" controls style="display:none;" class="my-3"></audio>
+    </div>
+    <div class="d-none" id="copySection">
+        <button id="btnCopyXml" class="btn btn-secondary mx-2 align-self-end">Copy XML Content</button>
+        <textarea id="xmlContent" rows="10" class="form-control mx-auto my-3" style="max-width: 80%; visibility:hidden; height:0; overflow:hidden;" readonly></textarea>
+    </div>
+</div>
+<script src="~/assets/js/jslogics/testvastversion.js"></script>

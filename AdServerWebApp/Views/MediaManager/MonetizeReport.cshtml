@@ -1,0 +1,140 @@
+﻿@{
+	ViewData["Title"] = "Monetize Report";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+	input[type="date"]::-webkit-calendar-picker-indicator {
+		filter: invert(1);
+	}
+</style>
+
+<div class="container-fluid overflow-hidden p-4">
+	<div class="d-flex justify-content-between align-items-start flex-wrap gap-3 mb-4">
+		<!-- Left section: Title and Filters -->
+		<div class="flex-grow-1">
+			<!-- Heading with bottom margin -->
+			<h2 class="main_title mb-3">Monetize Report</h2>
+
+			<!-- Filter controls in one responsive row -->
+			<div class="d-flex align-items-center flex-wrap gap-3">
+
+				<!-- Single Station Badge -->
+				<span class="badge bg-info text-dark fs-6 d-none" id="singlestation"></span>
+
+				<!-- Station Dropdown -->
+				<div class="d-flex align-items-center gap-2" id="multiplestations">
+					<label for="StationList" class="form-label fw-semibold mb-0">Station:</label>
+					<select id="StationList" class="form-select form-select-sm border-1 rounded px-3 py-1"
+							style="width: 220px; min-width: 180px;">
+						<option>Loading...</option>
+					</select>
+				</div>
+
+				<!-- Start Date -->
+				<div class="d-flex align-items-center gap-2">
+					<label for="StartDate" class="form-label fw-semibold mb-0">Start Date:</label>
+					<input type="date" id="StartDate" class="form-control form-control-sm" style="width: 160px;" />
+				</div>
+
+				<!-- End Date -->
+				<div class="d-flex align-items-center gap-2">
+					<label for="EndDate" class="form-label fw-semibold mb-0">End Date:</label>
+					<input type="date" id="EndDate" class="form-control form-control-sm" style="width: 160px;" />
+				</div>
+
+				<!-- Upload Button -->
+				<button class="btn btn-dark btn-sm d-none" id="uploadCsvBtn">
+					<i class="bi bi-upload"></i> Upload CSV
+				</button>
+
+				<!-- Download Sample Button -->
+				<a href="/Monetize CSV Report sample/SampleMonetizeReport.csv" class="btn btn-dark btn-sm d-none" id="downloadSampleBtn" download>
+					<i class="bi bi-download"></i> Download Report
+				</a>
+
+			</div>
+		</div>
+
+		<!-- Right section: Back Button -->
+		<div class="mt-2 mt-md-4">
+			<a href="~/home/maindashboard" class="btn btn-secondary">
+				<i class="bi bi-arrow-left me-1"></i> Back
+			</a>
+		</div>
+	</div>
+
+	<div class="row row-cols-1 row-cols-md-2 g-4 mb-4">
+		<div class="col">
+			<div class="card p-3">
+				<h6 class="fw-semibold">Revenue</h6>
+				<h4 id="revenueTotal">$0.00</h4>
+				<div class="chart-container" style="height: 300px;">
+					<canvas id="revenueChart"></canvas>
+				</div>
+			</div>
+		</div>
+		<div class="col">
+			<div class="card p-3">
+				<h6 class="fw-semibold">Ad Inventory</h6>
+				<h4 id="inventoryTotal">0</h4>
+				<div class="chart-container" style="height: 300px;">
+					<canvas id="inventoryChart"></canvas>
+				</div>
+			</div>
+		</div>
+		<div class="col">
+			<div class="card p-3">
+				<h6 class="fw-semibold">Fill Rate</h6>
+				<h4 id="fillRateTotal">0%</h4>
+				<div class="chart-container" style="height: 300px;">
+					<canvas id="fillRateChart"></canvas>
+				</div>
+			</div>
+		</div>
+		<div class="col">
+			<div class="card p-3">
+				<h6 class="fw-semibold">Impressions</h6>
+				<h4 id="impressionsTotal">0</h4>
+				<div class="chart-container" style="height: 300px;">
+					<canvas id="impressionsChart"></canvas>
+				</div>
+			</div>
+		</div>
+	</div>
+
+</div>
+
+<!-- CSV Upload Modal -->
+<div class="modal fade" id="csvUploadModal" tabindex="-1" aria-labelledby="csvUploadLabel" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title" id="csvUploadLabel">Upload Monetize CSV</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+			</div>
+			<div class="modal-body">
+				<form id="csvUploadForm">
+					<div class="mb-3">
+						<label for="csvFileInput" class="form-label">Choose CSV File</label>
+						<input class="form-control" type="file" id="csvFileInput" accept=".csv">
+					</div>
+				</form>
+			</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+				<button type="button" class="btn btn-primary" id="uploadCsvConfirmBtn">Upload</button>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- Flatpickr CSS and JS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+<!-- Load Chart.js if needed -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Load your logic last -->
+<script src="~/assets/js/jslogics/monetizereport.js"></script>
+
+

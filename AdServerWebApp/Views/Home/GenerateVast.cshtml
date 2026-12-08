@@ -1,0 +1,148 @@
+﻿@{
+	ViewData["Title"] = "Generate VAST Tag";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+	.form-label {
+		font-weight: bold;
+	}
+
+	.form-control::placeholder {
+		color: #aaa;
+	}
+
+	.btn-primary {
+		background-color: #0d6efd;
+		border-color: #0d6efd;
+	}
+
+	.btn-secondary {
+		background-color: #6c757d;
+		border-color: #6c757d;
+	}
+
+	.card {
+		background-color: #2e2f33;
+		color: #fff;
+	}
+
+	select option {
+		background-color: #2a2a2a;
+		color: #ffffff;
+	}
+
+		select option:hover {
+			background-color: #3a3a3a;
+			color: #fff;
+		}
+
+	#vastVersion {
+		appearance: auto;
+		-webkit-appearance: auto;
+		-moz-appearance: auto;
+	}
+
+</style>
+
+<div class="container p-4">
+	<div class="d-flex justify-content-between align-items-center">
+		<h2 class="main_title">VAST Tag Generator</h2>
+	</div>
+
+	<div class="card mt-4 border-1">
+		<div class="card-body">
+			<form id="vastForm">
+				<div class="row">
+					<div class="col-md-6 mb-3">
+						<label for="vastVersion" class="form-label">VAST Version</label>
+						<select id="vastVersion" class="form-control">
+							<option value="">-- Select VAST Version --</option>
+							<option value="2.0">2.0</option>
+							<option value="3.0">3.0</option>
+							<option value="4.0">4.0</option>
+							<option value="4.1">4.1</option>
+							<option value="4.2">4.2</option>
+						</select>
+					</div>
+
+					<div class="col-md-6 mb-3">
+						<label for="adSystem" class="form-label">Ad System</label>
+						<input type="text" id="adSystem" class="form-control" placeholder="MyAdServer" />
+					</div>
+
+					<div class="col-md-6 mb-3">
+						<label for="adTitle" class="form-label">Ad Title</label>
+						<input type="text" id="adTitle" class="form-control" placeholder="Ad Title" />
+					</div>
+
+					<div class="col-md-6 mb-3">
+						<label for="errorUrl" class="form-label">Error URL</label>
+						<input type="text" id="errorUrl" class="form-control" placeholder="https://example.com/error" />
+					</div>
+
+					<div class="col-md-6 mb-3">
+						<label for="impressionUrl" class="form-label">Impression URL</label>
+						<input type="text" id="impressionUrl" class="form-control" placeholder="https://example.com/impression" />
+					</div>
+
+					<div class="col-md-6 mb-3">
+						<label for="trackingStartUrl" class="form-label">Tracking Start URL</label>
+						<input type="text" id="trackingStartUrl" class="form-control" placeholder="https://example.com/tracking/start" />
+					</div>
+
+					<div class="col-md-6 mb-3">
+						<label for="skipOffset" class="form-label">Skip Offset</label>
+						<input type="text" id="skipOffset" class="form-control" placeholder="00:00:05" />
+					</div>
+
+					<div class="col-md-6 mb-3">
+						<label for="advertiser" class="form-label">Advertiser</label>
+						<input type="text" id="advertiser" class="form-control" placeholder="Enter advertiser name" />
+					</div>
+				</div>
+
+				<div id="mediaContainer">
+					<div class="media-block mb-3 border p-3 rounded">
+						<div class="row">
+							<div class="col-md-6 mb-3">
+								<label class="form-label">Media File URL</label>
+								<input type="text" class="form-control media-url" placeholder="https://example.com/media.mp4" />
+							</div>
+							<div class="col-md-6 mb-3">
+								<label class="form-label">Duration</label>
+								<input type="text" class="form-control media-duration" readonly placeholder="Duration" />
+							</div>
+							<div class="col-md-6 mb-3">
+								<label class="form-label">Media Type</label>
+								<input type="text" class="form-control media-type" readonly placeholder="Media type" />
+							</div>
+							<div class="col-md-3 mb-3">
+								<label class="form-label">Width</label>
+								<input type="number" class="form-control media-width" value="640" />
+							</div>
+							<div class="col-md-3 mb-3">
+								<label class="form-label">Height</label>
+								<input type="number" class="form-control media-height" value="360" />
+							</div>
+						</div>
+						<button type="button" class="btn btn-danger btn-sm remove-media-btn">Remove</button>
+					</div>
+				</div>
+				<button type="button" id="addMediaBtn" class="btn btn-outline-light btn-sm">+ Add Another Media</button>
+
+				<div class="d-flex justify-content-end gap-2 mt-3">
+					<button type="reset" class="btn btn-secondary btn-sm">Reset</button>
+					<button type="submit" class="btn btn-primary btn-sm">Generate</button>
+				</div>
+			</form>
+
+			<div id="vastOutputWrapper" class="mt-4" style="display:none;">
+				<label class="form-label fw-bold text-light">Generated VAST XML:</label>
+				<pre id="vastOutput" class="bg-dark text-light p-3 rounded" style="min-height: 200px;"></pre>
+			</div>
+		</div>
+	</div>
+</div>
+
+<script src="~/assets/js/jslogics/GenerateVast.js"></script>

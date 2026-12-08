@@ -1,0 +1,353 @@
+﻿$(document).ready(function () {
+    let connection = getMobileAPIConnection();
+    let apiConnection = getAPIConnection();
+    let jwtToken = localStorage.getItem("Token");
+    let UserType = localStorage.getItem("UserType");
+
+    // Add event listener for logo upload button
+    $("#AddLogoUploadButton").click(function () {
+        $("#AddfileInputLogo").click();
+    });
+    GetGroupList();
+    function GetGroupList() {
+        var url = apiConnection + "api/AdminApi/GetGroupList";
+
+        $.ajax({
+            url: url,
+            type: "GET",
+            headers: {
+                "Authorization": "Bearer " + jwtToken
+            },
+            success: function (response) {
+                if (response && response.StatusCode === 200) {
+                    if (response.Entity.length > 0) {
+                        $("#ChannelGroup").empty().append(`<option value="">Select Group</option>`);
+                        response.Entity.forEach(function (data) {
+                            $("#ChannelGroup").append(`<option value="${data.Id}">${data.Name}</option>`);
+                        });
+                    }
+                } else {
+                    Swal.fire("Error", response.Message, "error")
+                }
+            },
+            error: function (error) {
+                if (error?.responseJSON?.StatusCode === 500) {
+                    console.error(error.responseJSON.Message)
+                    Swal.fire('Failed', 'Something went wrong, please try again.', 'error');
+                } else {
+                    //  location.href = logoutConnection;
+                }
+            }
+        });
+    }
+    $("#AddfileInputLogo").change(function () {
+        $("#AddLogoError").text('');
+        const file = this.files[0];
+        const fileName = $(this).val().split('\\').pop();
+        const validImageTypes = ["image/jpeg", "image/png", "image/webp"];
+        if (file && validImageTypes.includes(file.type)) {
+            $("#AddLogofileName").val(fileName);
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                $("#AddLogo").attr('src', e.target.result);
+            }
+            reader.readAsDataURL(this.files[0]);
+        }
+        else {
+            // Show an alert or message if the file type is invalid
+            $("#AddLogoError").text("Please upload a valid image file (JPEG, PNG or WebP).");
+            // Optionally clear the input if the file is not valid
+            $(this).val("");
+            $("#AddLogofileName").val("");
+        }
+    });
+
+    // Add event listener for banner upload button
+    $("#AddBannerUploadButton").click(function () {
+        $("#AddfileInputBanner").click();
+    });
+
+    $("#AddfileInputBanner").change(function () {
+        $("#AddBannerError").text('');
+        const file = this.files[0];
+        const fileName = $(this).val().split('\\').pop();
+        const validImageTypes = ["image/jpeg", "image/png", "image/webp"];
+        $("#AddBannerError").text('');
+        // Check if the selected file is a valid image type
+        if (file && validImageTypes.includes(file.type)) {
+            $("#AddBannerfileName").val(fileName);
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                $("#AddBanner").attr('src', e.target.result);
+            }
+            reader.readAsDataURL(file);
+        } else {
+            // Show an alert or message if the file type is invalid
+            $("#AddBannerError").text("Please upload a valid image file (JPEG, PNG or WebP).");
+            // Optionally clear the input if the file is not valid
+            $(this).val("");
+            $("#AddBannerfileName").val("");
+        }
+    });
+
+
+    $("#EditfileInputPlayer").change(function () {
+        $("#EditPlayerError").text('')
+        const file = this.files[0];
+        const fileName = $(this).val().split('\\').pop();
+        const validImageTypes = ["image/jpeg", "image/png", "image/webp"];
+        if (file && validImageTypes.includes(file.type)) {
+            $("#EditPlayerfileName").val(fileName);
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                $("#EditPlayer").attr('src', e.target.result);
+            }
+            reader.readAsDataURL(this.files[0]);
+        }
+        else {
+            // Show an alert or message if the file type is invalid
+            $("#EditPlayerError").text("Please upload a valid image file (JPEG, PNG or WebP).");
+            // Optionally clear the input if the file is not valid
+            $(this).val("");
+            $("#EditPlayerfileName").val("");
+        }
+
+
+    });
+    $("#EditfileInputLeftBanner").change(function () {
+        $("#EditLeftBannerError").text('')
+        const file = this.files[0];
+        const fileName = $(this).val().split('\\').pop();
+        const validImageTypes = ["image/jpeg", "image/png", "image/webp"];
+        if (file && validImageTypes.includes(file.type)) {
+            $("#EditLeftBannerfileName").val(fileName);
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                $("#EditLeftBanner").attr('src', e.target.result);
+            }
+            reader.readAsDataURL(this.files[0]);
+        }
+        else {
+            // Show an alert or message if the file type is invalid
+            $("#EditLeftBannerError").text("Please upload a valid image file (JPEG, PNG or WebP).");
+            // Optionally clear the input if the file is not valid
+            $(this).val("");
+            $("#EditLeftBannerfileName").val("");
+        }
+
+
+    });
+    $("#EditfileInputRightBanner").change(function () {
+        $("#EditRightBannerError").text('')
+        const file = this.files[0];
+        const fileName = $(this).val().split('\\').pop();
+        const validImageTypes = ["image/jpeg", "image/png", "image/webp"];
+        if (file && validImageTypes.includes(file.type)) {
+            $("#EditRightBannerfileName").val(fileName);
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                $("#EditRightBanner").attr('src', e.target.result);
+            }
+            reader.readAsDataURL(this.files[0]);
+            $("#iseDeleteAddBanner").val(false);
+        }
+        else {
+            // Show an alert or message if the file type is invalid
+            $("#EditRightBannerError").text("Please upload a valid image file (JPEG, PNG or WebP).");
+            // Optionally clear the input if the file is not valid
+            $(this).val("");
+            $("#EditRightBannerfileName").val("");
+        }
+
+
+    });
+
+    $("#EditPlayerUploadButton").click(function () {
+        $("#EditfileInputPlayer").click();
+    });
+    $("#EditLeftBannerUploadButton").click(function () {
+        $("#EditfileInputLeftBanner").click();
+    });
+
+    $("#EditRightBannerUploadButton").click(function () {
+        $("#EditfileInputRightBanner").click();
+    });
+
+    // Prevent double submission and validate fields before submission
+    $("#btnAddChannel").click(function (event) {
+        event.preventDefault(); // Prevent form submission
+        let isValid = true;
+        const submitButton = $(this);
+        $('#loader').show();
+        // Prevent double submission
+        if (submitButton.prop("disabled")) {
+            return false;
+        }
+        var usergroup = $("#ChannelGroup").val();
+        // Validate fields
+        if ($("#AddChannelName").val().trim() === "") {
+            $('#loader').hide();
+            Swal.fire("Error", "Channel Name is required.", "error");
+            isValid = false;
+        } else {
+       //     $("#AddpNameError").text("");
+        }
+
+        // Check if Link is provided
+        if ($("#AddLink").val().trim() === "") {
+            $('#loader').hide();
+            Swal.fire("Error", "Link is required.", "error");
+
+            isValid = false;
+        } else {
+            $("#PhoneError").text("");
+        }
+
+        if ($("#AddfileInputLogo")[0].files.length === 0) {
+            $('#loader').hide();
+            Swal.fire("Error", "Logo is required.", "error");
+            isValid = false;
+        } else {
+            //$("#AddLogoError").text("");  // Clear the error
+        }
+
+        // Check if Banner is uploaded (if the file input has a file)
+        if ($("#AddfileInputBanner")[0].files.length === 0) {
+
+            $('#loader').hide(); Swal.fire("Error", "Banner is required.", "error");
+            
+            isValid = false;
+        } else {
+            //$("#AddBannerError").text(""); // Clear the error
+        }
+
+        const playerSrc = $("#EditPlayer").attr("src");
+
+        if ($("#EditfileInputPlayer")[0].files.length === 0 && playerSrc == 'https://trukastapps.augursapps.com/Documents/Users/Images/avatar-default.jpg') {
+            $('#loader').hide();
+            Swal.fire("Error", "Player Logo is required.", "error");
+            isValid = false;
+        } else {
+            //$("#EditPlayerError").text(""); // Clear the error
+        }
+        var zipcode = $("#ZipCode").val().trim();
+        var zipRegex = /^\d{5}(-\d{4})?$/; // U.S. ZIP Code pattern
+
+        if (zipcode) {
+            if (zipRegex.test(zipcode)) {
+
+            } else {
+                $('#loader').hide();
+                Swal.fire("Error", "Please enter a valid ZIP code.", "error");
+                isValid = false;
+            }
+        }
+        var isDeleteAddBanner = $("#iseDeleteAddBanner").val();
+        // Submit the form if valid
+        if (isValid) {
+            submitButton.prop("disabled", true); // Disable the button
+            //submitButton.text("Submitting..."); // Add a loading indicator
+
+            const formData = new FormData();
+            formData.append("ChannelName", $("#AddChannelName").val());
+            formData.append("Description", $("#AddDescription").val());
+            formData.append("Link", $("#AddLink").val());
+            formData.append("YoutubeLink", $("#AddYLink").val());
+            formData.append("InstagramLink", $("#AddILink").val());
+            formData.append("SnapchatLink", $("#AddSLink").val());
+            formData.append("TwitterLink", $("#AddTLink").val());
+            formData.append("FacebookLink", $("#AddFLink").val());
+            formData.append("StreamId", $("#StreamId").val());
+            formData.append("AdLink", $("#AdLink").val());
+            formData.append("TopBarColor", $("#TopBarColor").val());
+            formData.append("FooterColor", $("#FooterColor").val());
+            formData.append("BodyColor1", $("#BodyColor1").val());
+            formData.append("BodyColor2", $("#BodyColor2").val());
+            formData.append("ArtistBG", $("#ArtistBG").val());
+            formData.append("AdBG", $("#AdBG").val());
+            formData.append("AlbumFontColor", $("#AlbumFontColor").val());
+            formData.append("ArtistFontColor", $("#ArtistFontColor").val());
+            formData.append("ListHeadingColor", $("#ListHeadingColor").val());
+            formData.append("ListColor", $("#ListColor").val());
+            formData.append("TikTokLink", $("#TikTokLink").val());
+            formData.append("PlayerBackColor", $("#PlayerBackColor").val());
+            formData.append("PlayerAlbumColor", $("#PlayerAlbumColor").val());
+            formData.append("PlayerArtistColor", $("#PlayerArtistColor").val());
+            formData.append("TopBarIconColor", $("#TopBarIconColor").val());
+            if (zipcode) {
+                formData.append("ZipCode", zipcode);
+            }
+            if(usergroup!==""){
+                formData.append("ExternalGroup", usergroup);
+            }
+            // Append files if any
+            const logoFile = $("#AddfileInputLogo")[0].files[0];
+            if (logoFile) formData.append("Logo", logoFile);
+            else formData.append("Logo", $("#AddLogo").attr("src"));
+
+            const bannerFile = $("#AddfileInputBanner")[0].files[0];
+            if (bannerFile) formData.append("Banner", bannerFile);
+            else formData.append("Banner", $("#AddBanner").attr("src"));
+            const playerFile = $("#EditfileInputPlayer")[0].files[0];
+            if (playerFile) formData.append("PlayerLogo", playerFile);
+            else formData.append("PlayerLogo", playerSrc);
+            formData.append("RssFeedLink", $("#RssLink").val());
+            formData.append("PingId", $("#PingId").val());
+            //const LeftBannerFile = $("#EditfileInputLeftBanner")[0].files[0];
+            //if (LeftBannerFile) formData.append("AdBannerLeft", LeftBannerFile);
+            //else formData.append("AdBannerLeft", null);
+            const RightBannerFile = $("#EditfileInputRightBanner")[0].files[0];
+            if (RightBannerFile) formData.append("AdBannerRight", RightBannerFile);
+            else formData.append("AdBannerRight", null);
+            formData.append("isDeleteAddBanner", isDeleteAddBanner);
+            $.ajax({
+                url: connection + 'api/OpenAccess/CreateChannelDetailsWeb',
+                type: 'POST',
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function (response) {
+                    // Handle success
+                    if (response.Status === 204) {
+
+                        Swal.fire("Waring","Channel name already exist. Please try another name","warning");
+                        $('#loader').hide();
+}
+                    else {
+                        $('#loader').hide();
+                        Swal.fire("Success", response.Message, "success").then((result) => {
+                            if (result.isConfirmed) {
+                                
+                                window.location.href = "../Station/StationManagement";
+                            }
+                        });
+                    }
+                },
+                error: function (xhr) {
+                    // Handle error
+                    $('#loader').hide();
+                    Swal.fire("Error","An error occurred while creating the channel.","error");
+                    //window.location.href = "../Home/StationManagement";
+                },
+                complete: function () {
+                    submitButton.prop("disabled", false); // Re-enable the button after the request
+                   // submitButton.text("Submit"); // Restore button text
+                }
+            });
+        }
+    });
+   
+    $("#RemoveBanner").click(function () {
+        const RightBannerSrc = $("#EditRightBanner").attr("src");
+        const flBanner = $("#iseDeleteAddBanner").val();
+        let filename = RightBannerSrc.split('/').pop();
+        if (filename != 'avatar-default.jpg' && flBanner == 'false') {
+            $("#EditfileInputRightBanner").val('');
+            $("#iseDeleteAddBanner").val(true);
+            $("#EditRightBannerfileName").val('');
+            $("#EditRightBanner").attr('src', 'https://trukastapps.augursapps.com/Documents/Users/Images/avatar-default.jpg');
+            Swal.fire("Success", "Ad Banner Removed Successfully. Please update to save changes.", "success");
+            
+        }
+    });
+});

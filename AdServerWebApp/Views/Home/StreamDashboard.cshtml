@@ -1,0 +1,194 @@
+﻿@{
+	ViewData["Title"] = "StreamDashboard";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid overflow-hidden p-4">
+	<div class="px-3 mb-5">
+		<div class="d-flex justify-content-between align-items-center mb-4">
+			<div>
+				<h2 class="main_title mb-2">Streams Dashboard</h2> <!-- Reduced mb-1 to mb-2 -->
+				<span class="badge bg-info text-dark fs-6 d-none" id="singlestation"></span>
+				<div class="d-flex align-items-center gap-2 mt-1" id="multiplestations">
+					<label for="StationList" class="form-label fw-semibold mb-0">Station:</label>
+					<select id="StationList" class="form-select form-select-sm border-1 rounded px-3 py-1" style="width: 220px; min-width: 180px;">
+						<option>Loading...</option>
+					</select>
+				</div>
+
+			</div>
+			<a href="~/home/maindashboard" class="btn btn-secondary">
+				<i class="bi bi-arrow-left me-1"></i> Back
+			</a>
+		</div>
+
+
+		<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3">
+
+			<div class="col">
+				<div class="card p-3">
+					<div class="d-flex gap-3 align-items-center">
+						<div class="d-flex justify-content-center align-items-center bg-primary text-white rounded-1 p-3">
+							<i class="bi bi-person fs-3 lh-1"></i>
+						</div>
+						<div>
+							<h6>Active Sessions</h6>
+							<h6 class="fw-semibold mb-0" id="activeSessionsCardCount">0</h6>
+
+						</div>
+
+					</div>
+				</div>
+			</div>
+
+			<div class="col">
+				<div class="card p-3">
+					<div class="d-flex gap-3 align-items-center">
+						<div class="d-flex justify-content-center align-items-center bg-success text-white rounded-1 p-3">
+							<i class="bi bi-hand-thumbs-up fs-3 lh-1"></i>
+
+						</div>
+						<div>
+							<h6>Session Starts (Last 12 Hours)</h6>
+							<h6 id="sessionStartsTodayCardCount" class="fw-semibold mb-0">0</h6>
+
+						</div>
+
+					</div>
+				</div>
+			</div>
+
+			<div class="col">
+				<div class="card p-3">
+					<div class="d-flex gap-3 align-items-center">
+						<div class="d-flex justify-content-center align-items-center bg-info text-white rounded-1 p-3">
+							<i class="bi bi-calendar fs-3 lh-1"></i>
+
+						</div>
+						<div>
+							<h6>Total Listening Hours</h6>
+							<h6 class="fw-semibold mb-0" id="totalListeningHoursCard">0 Hours</h6>
+
+						</div>
+
+					</div>
+				</div>
+			</div>
+
+			<div class="col">
+				<div class="card p-3">
+					<div class="d-flex gap-3 align-items-center">
+						<div class="d-flex justify-content-center align-items-center bg-warning text-white rounded-1 p-3">
+							<i class="bi bi-flag fs-3 lh-1"></i>
+
+						</div>
+						<div>
+							<h6>Bounce Rate</h6>
+							<h6 class="fw-semibold mb-0" id="bounceRateCard">0 %</h6>
+
+						</div>
+
+					</div>
+				</div>
+			</div>
+
+			<div class="col">
+				<div class="card p-3">
+					<div class="d-flex gap-3 align-items-center">
+						<div class="d-flex justify-content-center align-items-center bg-info text-white rounded-1 p-3">
+							<i class="bi bi-suit-heart fs-3 lh-1"></i>
+
+						</div>
+						<div>
+							<h6>
+								Average Time Spent
+								Listening
+							</h6>
+							<h6 class="fw-semibold mb-0" id="avgListeningTimeCard">0 Minutes</h6>
+
+						</div>
+
+					</div>
+				</div>
+			</div>
+
+			<div class="col">
+				<div class="card p-3">
+					<div class="d-flex gap-3 align-items-center">
+						<div class="d-flex justify-content-center align-items-center bg-success text-white rounded-1 p-3">
+							<i class="bi bi-star fs-3 lh-1"></i>
+
+						</div>
+						<div>
+							<h6>Top Station & TLH</h6>
+							<h6 class="fw-semibold mb-0" id="topStationTlhCardText">
+								Station, 0 Hours
+							</h6>
+
+						</div>
+
+					</div>
+				</div>
+			</div>
+
+		</div>
+	</div>
+
+	<div class="chart_section">
+		<div class="card mx-3 mb-4">
+			<div class="card-body">
+				<h5 class="card-title">Listener History</h5>
+				<canvas id="listenerHistoryChart" height="100"></canvas>
+			</div>
+		</div>
+	</div>
+
+	<div class="list-section px-3 mb-3">
+		<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
+			<div class="col">
+				<div class="card  text-white" style="background:#0c0d11 !important;">
+					<div class="card-header text-center">Total Listening Hours (TLH)</div>
+					<ul class="list-group list-group-flush p-2 total-listening-hours-list">
+						<!-- Dynamic list items will be injected here -->
+					</ul>
+				</div>
+			</div>
+			<div class="col">
+				<div class="card  text-white" style="background:#0c0d11 !important;">
+					<div class="card-header text-center">
+						Active
+						Sessions
+					</div>
+					<ul class="list-group list-group-flush p-2 active-sessions-list">
+						<!-- Dynamic list items will be injected here -->
+					</ul>
+				</div>
+			</div>
+			<div class="col">
+				<div class="card  text-white" style="background:#0c0d11 !important;">
+					<div class="card-header text-center">
+						Session
+						Starts (Last 12 hours)
+					</div>
+					<ul class="list-group list-group-flush p-2 session-starts-list">
+						<!-- Dynamic list items will be injected here -->
+					</ul>
+				</div>
+			</div>
+			<div class="col">
+				<div class="card  text-white" style="background:#0c0d11 !important;">
+					<div class="card-header text-center">
+						Average Time
+						Spent Listening (minutes)
+					</div>
+					<ul class="list-group list-group-flush p-2 average-time-spent-list">
+						<!-- Dynamic list items will be injected here -->
+					</ul>
+				</div>
+			</div>
+		</div>
+
+	</div>
+</div>
+<script src="~/assets/js/jslogics/streamdashboard.js"></script>
+

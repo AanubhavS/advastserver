@@ -1,0 +1,149 @@
+﻿@{
+    ViewData["Title"] = "Vast Media Player";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    body {
+        background-color: #121212;
+        color: #ffffff;
+        font-family: 'Segoe UI', sans-serif;
+        padding: 0px;
+    }
+
+    .media-container {
+        max-width: 720px;
+        margin: 0 auto;
+        background-color: #1e1e1e;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+        text-align: center;
+    }
+
+    input[type="number"] {
+        width: 120px;
+        padding: 8px;
+        border-radius: 6px;
+        border: 1px solid #444;
+        margin-bottom: 15px;
+        background-color: #2a2a2a;
+        color: #fff;
+    }
+
+    video, audio {
+        width: 100%;
+        max-width: 640px;
+        margin-top: 15px;
+        display: none;
+        border-radius: 8px;
+    }
+
+    ul#addressSuggestions
+     {
+        list-style-type: none;
+        max-height: 150px;
+        overflow-y: auto;
+        max-width: 700px;
+        overflow-x: auto;
+        padding: 0;
+        margin-top: 2px;
+        border-radius: 4px;
+        background-color: var(--theme-alt);
+        color: #fff;
+    }
+
+        ul#addressSuggestions li
+         {
+            padding: 8px 12px;
+            cursor: pointer;
+            background-color: #1e1e1e;
+            color: #fff;
+            z-index: 1;
+        }
+
+            ul#addressSuggestions li:hover
+             {
+                background-color: #333;
+            }
+    button {
+        background-color: #2a2a2a;
+        color: #fff;
+        border: 1px solid #555;
+        padding: 10px 20px;
+        border-radius: 6px;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+
+    #mediaTypeLabel {
+        margin-top: 15px;
+        font-weight: bold;
+    }
+
+    .dropdown-row {
+        display: flex;
+        justify-content: center;
+        gap: 80px;
+        margin-top: 10px;
+        flex-wrap: wrap;
+    }
+
+    select {
+        padding: 8px 12px;
+        background-color: #2a2a2a;
+        color: #ffffff;
+        border: 1px solid #555;
+        border-radius: 6px;
+        font-size: 16px;
+        min-width: 220px;
+    }
+
+    .dropdown-row select {
+        flex: 1 1 220px; /* allows flexible sizing with a minimum width */
+        max-width: 300px;
+    }
+</style>
+
+<div class="media-container">
+    <h2>🎵 Vast Media Player</h2>
+
+    <div class="dropdown-row">
+        <select id="campaignSelect" disabled>
+            <option value="">-- Select Campaign --</option>
+        </select>
+
+        <select id="vastVersion">
+            <option value="">-- Select VAST Version --</option>
+            <option value="2.0">VAST 2.0</option>
+            <option value="3.0">VAST 3.0</option>
+            <option value="4.0">VAST 4.0</option>
+            <option value="4.1">VAST 4.1</option>
+            <option value="4.2">VAST 4.2</option>
+        </select>
+
+        
+    </div>
+    <br />
+    <div class="address-wrapper">
+        <input type="text" id="addressInput" class="form-control" autocomplete="off" placeholder="Enter Listener Address"/>
+        <ul id="addressSuggestions" class="list-group position-absolute"></ul>
+        <input type="hidden" id="centerLat">
+        <input type="hidden" id="centerLng">
+    </div>
+    <button id="btnPrev" class="d-none">⏮️ Previous</button>
+    <button id="loadMediaBtn" disabled>🎬 Load Media via VAST</button>
+    <!-- Wrap checkbox and label in a centered container -->
+    <div id="defaultCheckboxWrapper" class="form-check mt-3 d-none" style="display: flex; justify-content: center; align-items: center; gap: 0.5rem;">
+        <input type="checkbox" class="form-check-input" id="defaultCheckbox" />
+        <label class="form-check-label" for="defaultCheckbox" style="margin: 0;">Try default audio</label>
+    </div>
+    <button id="btnNext" class="d-none">⏭️ Next</button>
+    <video id="videoPlayer" controls muted></video>
+    <audio id="audioPlayer" controls></audio>
+
+    <p id="mediaTypeLabel"></p>
+    <p id="mediaIndexLabel" style="margin-top: 5px; font-size: 14px; color: #aaa;"></p>
+    <button id="btnCopyXml" class="d-none">Copy Vast Xml</button>
+    <textarea id="xmlContent" rows="10" class="form-control mx-auto my-3" style="max-width: 80%; visibility:hidden; height:0; overflow:hidden;" readonly></textarea>
+</div>
+<script src="~/assets/js/jslogics/sampleplayer.js"></script>

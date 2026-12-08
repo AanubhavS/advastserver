@@ -1,0 +1,53 @@
+﻿@{
+    ViewData["Title"] = "EpisodeList";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var showId = Context.Request.Query["showId"].ToString();
+}
+
+
+<style>
+    .badge {
+        border-radius: 1rem;
+        font-size: 0.75rem;
+        padding: 0.2em 0.4em;
+    }
+</style>
+
+<div class="container">
+    <div class="mt-2 p-4">
+        <div class="row">
+            <div class="col-8"><h2 class="mb-0">Episode List</h2></div>
+            <div class="col-4">
+                <div class="d-flex justify-content-end gap-2">
+                    <a href="/home/shows" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left me-1"></i> Back
+                    </a>
+                    @* <a href="/home/timeslots" class="btn btn-outline-primary">Set Ad Time Slots</a> *@
+                    <a href="/MediaManager/AddMediaFiles?showId=@showId" class="btn btn-primary" id="newEpisode">New Episode</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mt-5 p-4">
+            <table class="table table-bordered" id="tblEpisodeLists">
+                <thead>
+                    <tr>
+                        <th><input type="checkbox" id="selectAllEpisode" /></th>
+                        <th style="width: 30%;">Title</th>
+                        <th style="width: 10%;">User</th>
+                        <th style="width: 10%;">Status</th>
+                        <th style="width: 10%;">Type</th>
+                        <th style="width: 10%;">When</th>
+                        <th style="width: 10%;">Downloads</th>
+                        <th style="width: 20%;">Action</th>
+                    </tr>
+                </thead>
+                <tbody id="tblEpisodeListBody">
+                    <!-- Episode data rows will be populated dynamically here -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<script src="~/assets/js/jslogics/episodelist.js"></script>

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema 
+    xmlns:xs="http://www.w3.org/2001/XMLSchema" 
+    targetNamespace="http://www.iab.net/videosuite/vmap"
+    xmlns="http://www.iab.net/videosuite/vmap"
+    elementFormDefault="qualified">
+
+    <xs:element name="VMAP">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="AdBreak" type="AdBreak_type" minOccurs="1" maxOccurs="unbounded"/>
+            </xs:sequence>
+            <xs:attribute name="version" type="xs:string" use="required"/>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:complexType name="AdBreak_type">
+        <xs:sequence>
+            <xs:element name="AdSource" type="AdSource_type"/>
+            <xs:element name="TrackingEvents" type="TrackingEvents_type" minOccurs="0"/>
+            <xs:element name="Extensions" type="Extensions_type" minOccurs="0"/>
+        </xs:sequence>
+        <xs:attribute name="breakType" type="xs:string" use="required"/>
+        <xs:attribute name="breakId" type="xs:string" use="required"/>
+        <xs:attribute name="timeOffset" type="xs:string" use="required"/>
+    </xs:complexType>
+
+    <xs:complexType name="AdSource_type">
+        <xs:sequence>
+            <xs:element name="VASTAdData" type="VASTAdData_type" minOccurs="0"/>
+            <xs:element name="AdTagURI" type="AdTagURI_type" minOccurs="0"/>
+            <xs:element name="CustomAdData" type="CustomAdData_type" minOccurs="0"/>
+        </xs:sequence>
+        <xs:attribute name="id" type="xs:string" use="optional"/>
+        <xs:attribute name="allowMultipleAds" type="xs:boolean" use="optional"/>
+        <xs:attribute name="followRedirects" type="xs:boolean" use="optional"/>
+    </xs:complexType>
+
+    <xs:complexType name="VASTAdData_type">
+        <xs:sequence>
+            <xs:any processContents="lax" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="AdTagURI_type">
+        <xs:simpleContent>
+            <xs:extension base="xs:anyURI">
+                <xs:attribute name="templateType" type="xs:string" use="optional"/>
+            </xs:extension>
+        </xs:simpleContent>
+    </xs:complexType>
+
+    <xs:complexType name="CustomAdData_type">
+        <xs:sequence>
+            <xs:any processContents="lax" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="TrackingEvents_type">
+        <xs:sequence>
+            <xs:element name="Tracking" type="Tracking_type" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="Tracking_type">
+        <xs:simpleContent>
+            <xs:extension base="xs:anyURI">
+                <xs:attribute name="event" type="xs:string" use="required"/>
+            </xs:extension>
+        </xs:simpleContent>
+    </xs:complexType>
+
+    <xs:complexType name="Extensions_type">
+        <xs:sequence>
+            <xs:any processContents="lax" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+
+</xs:schema>

@@ -1,0 +1,299 @@
+﻿@{
+    ViewData["Title"] = "AudienceReport";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    input[type="date"] {
+        background-color: #1e1f22;
+        border: 1px solid #555;
+        color: #fff !important;
+    }
+
+    .date-time-css::-webkit-calendar-picker-indicator {
+        filter: invert(1);
+        cursor: pointer;
+    }
+</style>
+<div class="container mt-4">
+    <div class="mb-4 d-flex align-items-center justify-content-between">
+        <h2 class="main_title mb-2">Audience Report</h2>
+    </div>
+
+  
+    <div class="card bg-dark text-white shadow rounded-3 mb-4">
+        <div class="card-body">
+            <h5 class="card-title mb-3">Select Date Range</h5>
+
+            <div class="row g-3">
+              
+                <div class="col-md-6">
+                    <label for="startDate" class="form-label">Start Date</label>
+                    <input type="date" id="startDate" name="startDate" class="form-control date-time-css" />
+                </div>
+
+                <div class="col-md-6">
+                    <label for="endDate" class="form-label">End Date</label>
+                    <input type="date" id="endDate" name="endDate" class="form-control date-time-css" />
+                </div>
+            </div>
+
+            <div class="mt-4 d-flex gap-2">
+              @*   <button class="btn btn-primary">
+                    <i class="bi bi-file-earmark-arrow-down"></i> Export To Sound Exchange
+                </button> *@
+                <button class="btn btn-success genrep">
+                    <i class="bi bi-file-earmark-text"></i> Generate Report
+                </button>
+            </div>
+        </div>
+
+    </div>
+   
+    <div class="row g-3 mb-4 rep d-none">
+        <div class="col-md-3">
+            <div class="card bg-dark text-white shadow text-center p-3">
+                <h6>Total Listening Hours</h6>
+                <h3>18,742</h3>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-dark text-white shadow text-center p-3">
+                <h6>Average TSL</h6>
+                <h3>00:42</h3>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-dark text-white shadow text-center p-3">
+                <h6>Session Starts</h6>
+                <h3>7,234</h3>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-dark text-white shadow text-center p-3">
+                <h6>Bounce Rate</h6>
+                <h3>20%</h3>
+            </div>
+        </div>
+    </div>
+
+  
+    <div class="card bg-dark text-white shadow mb-4 rep d-none">
+        <div class="card-body">
+            <h5 class="card-title">Total Listening Hours By Day</h5>
+            <canvas id="listeningChart" height="100"></canvas>
+        </div>
+    </div>
+    <div class="mb-4 rep d-none">
+   
+    <ul class="nav nav-tabs " id="geoTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="state-tab" data-bs-toggle="tab" data-bs-target="#state" type="button" role="tab">State</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="us-tab" data-bs-toggle="tab" data-bs-target="#us" type="button" role="tab">US</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="world-tab" data-bs-toggle="tab" data-bs-target="#world" type="button" role="tab">World</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="local-tab" data-bs-toggle="tab" data-bs-target="#local" type="button" role="tab">Local (250 miles)</button>
+        </li>
+    </ul>
+
+    <div class="tab-content bg-dark text-white p-3 rounded-bottom" id="geoTabsContent">
+      
+        <div class="tab-pane fade show active" id="state" role="tabpanel">
+                <div id="mapState" style="height:400px; width:100%; border-radius:10px;"></div>
+        </div>
+
+        <div class="tab-pane fade" id="us" role="tabpanel">
+                <div id="mapUS" style="height:400px; width:100%; border-radius:10px;"></div>
+        </div>
+
+        <div class="tab-pane fade" id="world" role="tabpanel">
+                <div id="mapWorld" style="height:400px; width:100%; border-radius:10px;"></div>
+        </div>
+
+        <div class="tab-pane fade" id="local" role="tabpanel">
+                <div id="mapLocal" style="height:400px; width:100%; border-radius:10px;"></div>
+        </div>
+    </div>
+   
+    <div class="card bg-dark text-white mt-4">
+        <div class="card-body">
+            <h5 class="card-title">Top Ten Zip Codes</h5>
+            <table class="table table-dark table-hover text-white">
+                <thead>
+                    <tr>
+                        <th width="35%">Zip Code</th>
+                        <th width="35%">Listeners</th>
+                        <th width="30%">Percent of Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>90210</td>
+                        <td>1,245</td>
+                        <td>12.5%</td>
+                    </tr>
+                    <tr>
+                        <td>10001</td>
+                        <td>1,128</td>
+                        <td>11.3%</td>
+                    </tr>
+                     <tr>
+                        <td>10002</td>
+                        <td>1,138</td>
+                        <td>12.3%</td>
+                    </tr>
+                        <tr>
+                            <td>10003</td>
+                            <td>1,148</td>
+                            <td>13.3%</td>
+                        </tr>
+                        <tr>
+                            <td>10004</td>
+                            <td>1,158</td>
+                            <td>15.3%</td>
+                        </tr>
+                  
+                </tbody>
+            </table>
+        </div>
+    </div>
+    </div>
+    <div class="mb-4 rep d-none">
+    
+        <ul class="nav nav-tabs" id="outerTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="sources-tab" data-bs-toggle="tab" data-bs-target="#sources" type="button" role="tab">Sources/Devices</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="activeTimes-tab" data-bs-toggle="tab" data-bs-target="#activeTimes" type="button" role="tab">Most Active Times</button>
+            </li>
+        </ul>
+
+        <div class="tab-content bg-dark text-white p-3 rounded-bottom" id="outerTabsContent">
+
+            <div class="tab-pane fade show active" id="sources" role="tabpanel">
+                <div class="card bg-dark text-white shadow">
+                    <div class="card-body">
+                        <h5 class="card-title">Source/Device Usage</h5>
+                        <table class="table table-dark table-hover text-white">
+                            <thead>
+                                <tr>
+                                    <th>Source/Device</th>
+                                    <th>Listeners</th>
+                                    <th>Percent</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Mobile App</td>
+                                    <td>4,521</td>
+                                    <td>45.2%</td>
+                                </tr>
+                                <tr>
+                                    <td>Desktop Web</td>
+                                    <td>2,845</td>
+                                    <td>28.5%</td>
+                                </tr>
+                                <tr>
+                                    <td>Smart Speaker</td>
+                                    <td>1,234</td>
+                                    <td>12.3%</td>
+                                </tr>
+                                <tr>
+                                    <td>Car Entertainment</td>
+                                    <td>876</td>
+                                    <td>8.8%</td>
+                                </tr>
+                                <tr>
+                                    <td>Other Devices</td>
+                                    <td>524</td>
+                                    <td>5.2%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-pane fade" id="activeTimes" role="tabpanel">
+                <ul class="nav nav-tabs mt-3" id="innerTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="days-tab" data-bs-toggle="tab" data-bs-target="#days" type="button" role="tab">By Days</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="hours-tab" data-bs-toggle="tab" data-bs-target="#hours" type="button" role="tab">By Hours</button>
+                    </li>
+                </ul>
+
+                <div class="tab-content bg-dark text-white p-3 rounded-bottom" id="innerTabsContent">
+                 
+                    <div class="tab-pane fade show active" id="days" role="tabpanel">
+                        <div class="card bg-dark text-white shadow">
+                            <div class="card-body">
+                                <table class="table tab-content table-dark table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>Day</th>
+                                            <th>Listeners</th>
+                                            <th>Percent</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>Monday</td><td>1,845</td><td>18.5%</td></tr>
+                                        <tr><td>Tuesday</td><td>1,921</td><td>19.2%</td></tr>
+                                        <tr><td>Wednesday</td><td>2,045</td><td>20.5%</td></tr>
+                                        <tr><td>Thursday</td><td>1,987</td><td>19.9%</td></tr>
+                                        <tr><td>Friday</td><td>1,754</td><td>17.5%</td></tr>
+                                        <tr><td>Saturday</td><td>678</td><td>6.8%</td></tr>
+                                        <tr><td>Sunday</td><td>432</td><td>4.3%</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="hours" role="tabpanel">
+                        <div class="card bg-dark text-white shadow">
+                            <div class="card-body">
+                                <table class="table tab-content table-dark table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>Hour</th>
+                                            <th>Listeners</th>
+                                            <th>Percent</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>8:00 AM</td><td>345</td><td>3.5%</td></tr>
+                                        <tr><td>9:00 AM</td><td>521</td><td>5.2%</td></tr>
+                                        <tr><td>10:00 AM</td><td>654</td><td>6.5%</td></tr>
+                                        <tr><td>11:00 AM</td><td>723</td><td>7.2%</td></tr>
+                                        <tr><td>12:00 PM</td><td>845</td><td>8.5%</td></tr>
+                                        <tr><td>1:00 PM</td><td>782</td><td>7.8%</td></tr>
+                                        <tr><td>2:00 PM</td><td>698</td><td>7.0%</td></tr>
+                                        <tr><td>3:00 PM</td><td>654</td><td>6.5%</td></tr>
+                                        <tr><td>4:00 PM</td><td>587</td><td>5.9%</td></tr>
+                                        <tr><td>5:00 PM</td><td>521</td><td>5.2%</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div> 
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyA_EfmJ1AEuUvNZBYJFDxGF8VbuQTfZmoo&libraries=marker&callback=initMap" async
+        defer></script>
+
+<script src="~/assets/js/jslogics/audiencereport.js"></script>

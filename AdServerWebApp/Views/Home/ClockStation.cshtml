@@ -1,0 +1,738 @@
+﻿@{
+	ViewData["Title"] = "ClockStation";
+	Layout = "~/Views/Shared/_LayoutMain.cshtml";
+}
+<style>
+	.info-heading {
+		white-space: normal; /* Allow text to wrap */
+		word-wrap: break-word; /* Break long words if needed */
+		overflow-wrap: break-word;
+		max-width: 100%; /* Make sure it respects container width */
+		font-size: 1.25rem; /* Optional: adjust for long names */
+	}
+</style>
+<main class="main-wrapper" id="ClockStationBody">
+
+	<div class="clock_body px-3 py-4" style="
+                --data-header: #d0d0d0;
+                --data-value: #ff9f1a;
+                --bg-clock-body: #364b60;
+                --clock-dial: #ffffff;
+                --clock-minutes: #000000;
+                --clock-seconds: #ff0000;
+                --clock-bezal: #d0d0d0;
+                --digital-clock: #ff9f1a;
+			">
+
+		<div class="container">
+			<!-- First row: Clock full width -->
+			<div class="row mb-4">
+				<div class="col-12">
+					<div class="clock_wrap d-flex justify-content-center align-items-center flex-column pt-4">
+
+						<!-- Analog clock -->
+						<div class="clock d-none">
+							<div style="--h: 44px" id="hour" class="hand">
+								<i></i>
+							</div>
+							<div style="--h: 64px" id="min" class="hand">
+								<i></i>
+							</div>
+							<div style="--h: 74px" id="sec" class="hand">
+								<i></i>
+							</div>
+							<!-- Markers for 12, 3, 6, 9 -->
+							<!-- <span class="marker" style="--rotation: 0deg">|</span>
+							<span class="marker" style="--rotation: 90deg">|</span>
+							<span class="marker" style="--rotation: 180deg">|</span>
+							<span class="marker" style="--rotation: 270deg">|</span> -->
+
+							<div class="custom_dial">
+
+								<div>
+									<div class="custom_dial_number">00</div>
+									<div class="custom_dial_number">30</div>
+								</div>
+
+								<div>
+									<div class="custom_dial_number">05</div>
+									<div class="custom_dial_number">35</div>
+								</div>
+								<div>
+									<div class="custom_dial_number">10</div>
+									<div class="custom_dial_number">40</div>
+								</div>
+								<div>
+									<div class="custom_dial_number"><span>15</span></div>
+									<div class="custom_dial_number"><span>45</span></div>
+								</div>
+								<div>
+									<div class="custom_dial_number">50</div>
+									<div class="custom_dial_number">20</div>
+								</div>
+								<div>
+									<div class="custom_dial_number">55</div>
+									<div class="custom_dial_number">25</div>
+								</div>
+							</div>
+						</div>
+
+						<!-- Digital clock -->
+						<div class="digital-time d-none w-100">
+							<div class="d-flex justify-content-between align-items-end gap-3 w-100">
+								<span id="time_between"></span>
+								<span id="time"></span>
+								<span id="time_sec"></span>
+							</div>
+							<p class="text-center" id="date"></p>
+						</div>
+					</div>
+				</div>
+
+				<!-- Second row: Cards aligned -->
+				<div class="row g-3">
+					<div class="col-md-6 col-xl-6">
+						<div class="clock_card card bg-transparent" style="height:100%" id="ViewDetailCard">
+						</div>
+					</div>
+
+					<div class="col-md-6 col-xl-6">
+						<div id="mapClock"></div>
+					</div>
+				</div>
+
+				<div class="row row-cols-2 row-cols-sm-3 row-cols-lg-5 gy-5 py-4 d-none" id="DetailCard">
+					<div class="col d-flex justify-content-start">
+						<div class="d-flex flex-column">
+							<h4>
+								Current Listeners
+							</h4>
+							<div class="text-primary mx-auto d-flex align-items-end gap-1">
+								<h1 class="mb-0">0</h1><span class="fs-5">/ 0</span>
+							</div>
+						</div>
+					</div>
+					<div class="col">
+						<h4>
+							Oldest Listeners
+						</h4>
+						<!-- <h4 class="text-primary">
+							0/<sub>0</sub>
+						</h4> -->
+					</div>
+					<div class="col">
+						<h4>
+							Newest Listeners
+						</h4>
+						<!-- <h4 class="text-primary">
+							0/<sub>0</sub>
+						</h4> -->
+					</div>
+					<div class="col">
+						<h4>
+							Encoder Status
+						</h4>
+						<div class="text-primary mb-0 d-flex gap-1 align-items-center fs-5">
+							Stream: Offline <div class="custom_badge size_lg bg-danger ms-1"> </div>
+						</div>
+					</div>
+					<div class="col">
+						<div>
+							<h4>
+								Metadata capture
+							</h4>
+							<div class="text-primary mb-0 d-flex gap-1 align-items-center fs-5">
+								Connected <div class="custom_badge size_lg bg-success ms-1"> </div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="row row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-3 py-4" id="ClockStationCard">
+				</div>
+			</div>
+
+			<div class="d-flex gap-2 clock_settiongs_btn">
+				<button type="button" class="btn btn-primary fs-5" data-bs-toggle="modal" data-bs-target="#clockModal">
+					<i class="bi bi-gear"></i>
+				</button>
+			</div>
+		</div>
+	</div>
+	<div class="modal fade model_xl" id="clockModal" tabindex="-1" aria-labelledby="clockModalLabel"
+		 aria-hidden="true">
+		<div class="modal-dialog">
+			<div class="modal-content px-2 pb-4">
+
+				<div class="modal-header border-0 px-3" id="clockModalHeader">
+					<ul class="nav nav-pills gap-3" id="myTab" role="tablist">
+						<li class="nav-item" role="presentation">
+							<button class="nav-link rounded active" id="home-tab" data-bs-toggle="tab"
+									data-bs-target="#home" type="button" role="tab" aria-controls="home"
+									aria-selected="true">
+								General
+								settings
+							</button>
+						</li>
+						<li class="nav-item" role="presentation">
+							<button class="nav-link rounded border-white" id="profile-tab" data-bs-toggle="tab"
+									data-bs-target="#profile" type="button" role="tab" aria-controls="profile"
+									aria-selected="false">
+								Multistation
+							</button>
+						</li>
+					</ul>
+
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+					</button>
+				</div>
+
+				<form class="modal-body has_scroll logs-section px-3 py-0">
+					<div class="mb-4">
+						<div class="tab-content" id="myTabContent">
+							<div class="tab-pane fade show active" id="home" role="tabpanel"
+								 aria-labelledby="home-tab">
+								<div class="d-flex flex-column gap-4">
+									<div class="option-content mt-4">
+										<div class="row gy-3">
+											<div class="col-sm-6 col-md-3">
+												<label for="dataFieldheader" class="form-label">
+													Data field header:
+												</label>
+												<input type="color" name="dataFieldheader" id="dataFieldheader"
+													   value="#d0d0d0" class="form-control color_input">
+											</div>
+
+											<div class="col-sm-6 col-md-3">
+												<label for="dataFieldvalue" class="form-label">
+													Data field value:
+												</label>
+												<input type="color" name="dataFieldvalue" id="dataFieldvalue"
+													   value="#ff9f1a" class="form-control color_input">
+											</div>
+											<div class="col-sm-6 col-md-3">
+												<label for="clockType" class="form-label">
+													Clock type:
+												</label>
+												<select id="clockType" class="form-select "
+														aria-label="Notes">
+													<option value="1" selected>Analog</option>
+													<option value="2">Digital</option>
+												</select>
+											</div>
+
+											@*  <div class=" col-sm-6 col-md-3">
+                                            <label for="themeType" class="form-label">
+                                            Theme
+                                            </label>
+                                            <select class="form-select singleChoice" aria-label="Notes"
+                                            id="themeType">
+                                            <option selected value="1">Extended</option>
+                                            <option value="2">Basic</option>
+                                            </select>
+                                            </div> *@
+										</div>
+									</div>
+
+									<div class="option-content">
+										<!-- Background Section -->
+										<h5 class="mb-2">
+											Information fields:
+											<a href="javascript:openInfo()" title="" class="infoDetails">?</a>
+										</h5>
+										<div class="row gy-3 align-items-end ">
+											<div class="col-sm-6 col-md-4">
+												<label for="info1" class="form-label">
+													Info 1:
+												</label>
+												<select name="info1" id="info1" class="form-select">
+												</select>
+											</div>
+
+											<div class=" col-sm-6 col-md-4">
+												<label for="info2" class="form-label">
+													Info 2:
+												</label>
+												<select name="info2" id="info2" class="form-select ">
+												</select>
+											</div>
+
+											<div class=" col-sm-6 col-md-4">
+												<label for="info3" class="form-label">
+													Info 3:
+												</label>
+												<select name="info3" id="info3" class="form-select ">
+												</select>
+											</div>
+
+											<div class=" col-sm-6 col-md-4">
+												<label for="info4" class="form-label">
+													Info 4:
+												</label>
+												<select name="info4" id="info4" class="form-select ">
+												</select>
+											</div>
+
+											<div class=" col-sm-6 col-md-4">
+												<label for="info5" class="form-label">
+													Info 5:
+												</label>
+												<select name="info5" id="info5" class="form-select ">
+												</select>
+											</div>
+
+											@*   <div class="col-sm-6 col-md-4">
+                                            <label for="showGr" class="form-label">
+                                            Timeline graph:
+                                            </label>
+                                            <select name="showGr" id="showGr" class="form-select ">
+                                            <option value="1">Disabled</option>
+                                            <option value="2">
+                                            Enabled (replaces Info 4 &amp;
+                                            5)
+                                            </option>
+                                            </select>
+                                            </div>
+                                            *@
+											<div class=" col-sm-6 col-md-4">
+												<label for="audioMeter" class="form-label">
+													Audio meter:
+												</label>
+												<select name="audioMeter" id="audioMeter"
+														class="form-select ">
+													<option value="false">Disabled</option>
+													<option value="true">Enabled</option>
+												</select>
+											</div>
+										</div>
+									</div>
+
+									<div class="option-content">
+										<!-- Background Section -->
+										<h5 class="mb-2">
+											Analog clock:
+										</h5>
+										<div class="row gy-3 align-items-end ">
+											<div class="col-sm-6 col-md-4">
+												<label for="analogPageBgColor" class="form-label">
+													Page background color:
+												</label>
+												<input type="color" name="analogPageBgColor" id="analogPageBgColor"
+													   value="#364b60" class="form-control color_input">
+											</div>
+
+											<div class=" col-sm-6 col-md-4">
+												<label for="analogDialBgColor" class="form-label">
+													Clock dial color:
+												</label>
+												<input type="color" name="analogDialBgColor" id="analogDialBgColor"
+													   value="#ffffff" class="form-control color_input">
+											</div>
+
+											<div class=" col-sm-6 col-md-4">
+												<label for="analogHourMinutesHandColor" class="form-label">
+													Clock hours/minutes hands:
+												</label>
+												<input type="color" name="analogHourMinutesHandColor" id="analogHourMinutesHandColor"
+													   value="#000000" class="form-control color_input">
+											</div>
+
+											<div class=" col-sm-6 col-md-4">
+												<label for="analogSecondHandColor" class="form-label">
+													Clock seconds hand:
+												</label>
+												<input type="color" name="analogSecondHandColor" id="analogSecondHandColor"
+													   value="#ff0000" class="form-control color_input">
+											</div>
+
+											<div class=" col-sm-6 col-md-4">
+												<label for="analogBezelColor" class="form-label">
+													Clock bezel color:
+												</label>
+												<input type="color" name="analogBezelColor" id="analogBezelColor"
+													   value="#d0d0d0" class="form-control color_input">
+											</div>
+
+											<div class=" col-sm-6 col-md-4">
+												<div class="form-check">
+													<input type="checkbox" name="showAnalogBezel"
+														   class="form-check-input" Checked id="showAnalogBezel">
+													<label class="form-check-label" for="showAnalogBezel">
+														Show clock bezel:
+													</label>
+												</div>
+											</div>
+										</div>
+									</div>
+
+									<div class="option-content">
+										<!-- Background Section -->
+										<h5 class="mb-2">
+											Digital clock:
+										</h5>
+										<div class="row gy-3 align-items-end ">
+											<div class="col-sm-6 col-md-3">
+												<label for="dataFieldvalue" class="form-label">
+													Page background color:
+												</label>
+												<input type="color" name="dataFieldvalue" id="digitalBgColor"
+													   value="#000000" class="form-control color_input">
+											</div>
+
+											<div class=" col-sm-6 col-md-3">
+												<label for="dataFieldvalue" class="form-label">
+													Digits color:
+												</label>
+												<input type="color" name="dataFieldvalue" id="digitalDigitColor"
+													   value="#ff9f1a" class="form-control color_input">
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="tab-pane fade" id="profile" role="tabpanel" aria-labelledby="profile-tab">
+
+								<div class="mt-4 d-flex flex-column gap-4">
+									<div class="d-flex justify-content-between flex-column flex-lg-row gap-4">
+										<p class="text-wrap mb-0">
+											To monitor more than one station at a time, select
+											multiple stations below. Additionally, check the "Detail view"
+											box to display the listeners map and clock for a particular station.
+										</p>
+
+										<div class="ms-auto">
+											<label for="boxBackground" class="form-label text-nowrap">
+												Box Background Color:
+											</label>
+											<input type="color" name="boxBackground" id="boxBackground" value=""
+												   class="form-control color_input">
+										</div>
+									</div>
+
+									<!-- Start: Folder list section -->
+									<div class="flex-grow-1">
+										<div class="d-flex flex-column justify-content-between gap-4 ">
+											<div class="table-responsive">
+												<table class="table folder_list_table" id="clockStationTable">
+													<thead>
+														<tr>
+															<th>
+																<div class="td_checkbox d-flex gap-2">
+																	<input class="form-check-input" type="checkbox"
+																		   value="all" id="selectAll">
+																	<span>
+																		Station
+																	</span>
+																</div>
+															</th>
+															<th>
+																Detail view
+															</th>
+															<th>
+																Audio Meter
+															</th>
+														</tr>
+													</thead>
+													<tbody id="clockStationBody">
+
+
+														<tr>
+															<td>
+																<div class="td_checkbox d-flex gap-2">
+																	<input type="checkbox"
+																		   class="st_active form-check-input"
+																		   name="st_active" id="sta_BMOR1"
+																		   value="BMOR1">
+																	<span>
+																		BMOR1
+																	</span>
+																</div>
+															</td>
+															<td>
+																<input type="checkbox" name="st_default"
+																	   class="st_default form-check-input"
+																	   id="st_BMOR1" onclick="stCheckDefault('BMOR1')"
+																	   value="BMOR1">
+															</td>
+															<td>
+																<input type="checkbox" name="st_vu"
+																	   class="st_vu form-check-input" id="stvu_BMOR1"
+																	   value="BMOR1">
+															</td>
+														</tr>
+
+														<tr>
+															<td>
+																<div class="td_checkbox d-flex gap-2">
+																	<input type="checkbox"
+																		   class="st_active form-check-input select_tr"
+																		   name="st_active" id="sta_KDRI" value="KDRI">
+																	<span>
+																		KDRI
+																	</span>
+																</div>
+															</td>
+															<td>
+																<input type="checkbox" name="st_default"
+																	   class="st_default form-check-input" id="st_KDRI"
+																	   onclick="stCheckDefault('KDRI')" value="KDRI">
+															</td>
+															<td>
+																<input type="checkbox" name="st_vu"
+																	   class="st_vu form-check-input" id="stvu_KDRI"
+																	   value="KDRI">
+															</td>
+														</tr>
+
+														<tr>
+															<td>
+																<div class="td_checkbox d-flex gap-2">
+																	<input type="checkbox"
+																		   class="st_active form-check-input select_tr"
+																		   name="st_active" id="sta_KMMG" value="KMMG">
+																	<span>
+																		KMMG
+																	</span>
+																</div>
+															</td>
+															<td>
+																<input type="checkbox" name="st_default"
+																	   class="st_default form-check-input" id="st_KMMG"
+																	   onclick="stCheckDefault('KMMG')" value="KMMG">
+															</td>
+															<td>
+																<input type="checkbox" name="st_vu"
+																	   class="st_vu form-check-input" id="stvu_KMMG"
+																	   value="KMMG">
+															</td>
+														</tr>
+
+														<tr>
+															<td>
+																<div class="td_checkbox d-flex gap-2">
+																	<input type="checkbox"
+																		   class="st_active form-check-input select_tr"
+																		   name="st_active" id="sta_KMNA" value="KMNA">
+																	<span>
+																		KMNA
+																	</span>
+																</div>
+															</td>
+															<td>
+																<input type="checkbox" name="st_default"
+																	   class="st_default form-check-input" id="st_KMNA"
+																	   onclick="stCheckDefault('KMNA')" value="KMNA">
+															</td>
+															<td>
+																<input type="checkbox" name="st_vu"
+																	   class="st_vu form-check-input" id="stvu_KMNA"
+																	   value="KMNA">
+															</td>
+														</tr>
+
+
+													</tbody>
+												</table>
+											</div>
+										</div>
+									</div>
+								</div>
+
+							</div>
+						</div>
+					</div>
+
+					<div class="d-flex justify-content-center align-items-center gap-3 mt-5">
+						<button type="button" class="btn btn-primary" id="btnSaveSetting">
+							Save Settings
+						</button>
+
+						<button type="button" class="btn btn-primary" id="btnResetSetting">
+							Reset to default
+						</button>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+</main>
+<script src="~/assets/js/jslogics/clockstation.js"></script>
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyA_EfmJ1AEuUvNZBYJFDxGF8VbuQTfZmoo&libraries=marker&callback=initMap" async
+		defer></script>
+
+<script>
+	$(document).ready(function () {
+		function displayTime() {
+			let date = new Date();
+
+			// Local time calculations
+			let hh = date.getHours();
+			let mm = date.getMinutes();
+			let ss = date.getSeconds();
+			let ampm = hh >= 12 ? 'PM' : 'AM';
+			hh = hh % 12 || 12; // Convert 24-hour time to 12-hour format
+
+			let time = `${hh.toString().padStart(2, '0')} : ${mm.toString().padStart(2, '0')}`;
+			let timeSec = `${ss.toString().padStart(2, '0')}`;
+			let time_between = `${ampm}`;
+
+			$('#time').text(time);
+			$('#time_sec').text(timeSec);
+			$('#time_between').text(time_between);
+
+			// Update the analog clock
+			let hRotation = 30 * hh + mm / 2;
+			let mRotation = 6 * mm;
+			let sRotation = 6 * ss;
+
+			$('#hour').css('transform', `rotate(${hRotation}deg)`);
+			$('#min').css('transform', `rotate(${mRotation}deg)`);
+			$('#sec').css('transform', `rotate(${sRotation}deg)`);
+
+			// Update the date
+			const options = { day: '2-digit', month: 'short', year: 'numeric' };
+			let currentDate = date.toLocaleDateString(undefined, options);
+			$('#date').text(currentDate);
+		}
+		// Initial call to display time
+		setInterval(displayTime, 1000);
+
+		displayTime();
+	});
+</script>
+
+<script>
+	const locations = [
+		{
+			city: "Chicago",
+			location: "Illinois, United States",
+			ip: "108.199.172.236",
+			lat: 41.8781,
+			lng: -87.6298
+		},
+		{
+			city: "New York",
+			location: "New York, United States",
+			ip: "104.28.92.245",
+			lat: 40.7128,
+			lng: -74.0060
+		},
+		{
+			city: "London",
+			location: "England, United Kingdom",
+			ip: "51.15.34.211",
+			lat: 51.5074,
+			lng: -0.1278
+		},
+		{
+			city: "Berlin",
+			location: "Germany",
+			ip: "185.21.216.141",
+			lat: 52.52,
+			lng: 13.4050
+		},
+		{
+			city: "Kyiv",
+			location: "Ukraine",
+			ip: "176.98.74.129",
+			lat: 50.4501,
+			lng: 30.5234
+		}
+	];
+
+	let map;
+
+	function initMap() {
+		map = new google.maps.Map(document.getElementById('mapClock'), {
+			zoom: 2,
+			center: { lat: 20.0, lng: 0.0 },
+			styles: [
+				{
+					featureType: "poi",
+					stylers: [{ visibility: "off" }]
+				}
+			]
+		});
+
+		const infoWindow = new google.maps.InfoWindow();
+
+		locations.forEach(loc => {
+			const marker = new google.maps.Marker({
+				position: { lat: loc.lat, lng: loc.lng },
+				map: map,
+				icon: {
+					url: "/img/icons/marker.svg",
+					scaledSize: new google.maps.Size(30, 30)
+				}
+			});
+
+			const content = `
+								<div class="custom-info-window">
+									<h6 class="mb-2 pe-3">${loc.city}</h6>
+									<p class="mb-2 fw-bold">${loc.location}</p>
+									<div>
+										<span>Connected from IP: </span> <span class="text-wrap fw-bold">${loc.ip}</span>
+									</div>
+								</div>
+							`;
+
+			marker.addListener('click', function () {
+				infoWindow.setContent(content);
+				infoWindow.open(map, marker);
+			});
+		});
+	}
+</script>
+
+<script>
+	jQuery(document).ready(function ($) {
+		document.querySelectorAll('.singleChoice').forEach(function (el) {
+			new Choices(el, {
+				removeItemButton: false,
+				maxItemCount: 5,
+				searchResultLimit: 5,
+				renderChoiceLimit: 5,
+				searchEnabled: false
+			});
+		});
+		  // ✅ Handle #selectAll toggle
+	$("#selectAll").change(function () {
+		const isChecked = $(this).is(":checked");
+		const table = $(this).closest("table");
+
+		// Only affect rows where .select_tr is NOT disabled
+		table.find(".select_tr:not(:disabled)").each(function () {
+			$(this).prop("checked", isChecked).trigger("change");
+		});
+
+		// Add/remove tr_selected for affected rows
+		table.find("tbody tr").each(function () {
+			const $selectTr = $(this).find(".select_tr");
+			$(this).toggleClass("tr_selected", $selectTr.is(":checked"));
+		});
+	});
+
+	// ✅ Handle .select_tr change
+	$(document).on("change", ".select_tr", function () {
+		const $this = $(this);
+		const $row = $this.closest("tr");
+		const $table = $this.closest("table");
+
+		// ✅ Toggle row selection
+		$row.toggleClass("tr_selected", $this.is(":checked"));
+
+		// ✅ If unchecked, also uncheck viewdetail and audionmeter
+		if (!$this.is(":checked")) {
+			$row.find(".viewdetail, .audionmeter").prop("checked", false);
+		}
+
+		// ✅ Update #selectAll if all enabled .select_tr are checked
+		const $selectTr = $table.find(".select_tr:not(:disabled)");
+		const allChecked = $selectTr.length > 0 && $selectTr.length === $selectTr.filter(":checked").length;
+		$table.find("#selectAll").prop("checked", allChecked);
+	});
+
+
+	});
+</script>
+<script src="~/assets/js/jslogics/clockstation.js"></script>

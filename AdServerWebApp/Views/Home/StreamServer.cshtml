@@ -1,0 +1,102 @@
+﻿@{
+    ViewData["Title"] = "StreamServer";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    select option {
+        background-color: #3f4046; /* Light gray */
+        color: white;
+    }
+</style>
+<div class="container">
+    <div class="mb-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="main_title mb-1">Stream Server Management</h2>
+            <button type="button" class="btn btn-primary btn-sm" id="AddServer">
+                <i class="bi bi-plus"></i> Add Server
+            </button>
+        </div>
+
+    </div>
+
+    <!-- Start: Users List datatable -->
+    @* <div class="row  bg-primary p-2  ms-0 me-0 mb-1 "> Monitored servers for KTHS AM</div> *@
+    <div class="card p-4">
+        <table id="tblStreamServerList" class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Sr. No.</th>
+                    <th>Server Name</th>@* 
+                    <th>Audio Quality</th> *@
+                    <th>Listeners</th>
+                    <th>Status </th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="tblStreamServerListBody">
+                
+            </tbody>
+        </table>
+
+    </div>
+</div>
+
+<!-- Add Server Modal-->
+<!-- Bootstrap Modal -->
+<div class="modal fade" id="ServerModal" tabindex="-1" aria-labelledby="serverModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="serverModalLabel">Server Settings</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="modal-body">
+                <form id="serverForm">
+                   @*  <div class="mb-3">
+                        <label for="serverType" class="form-label">Server Type:</label>
+                        <select class="form-select" id="serverType">
+                            <option value="IceCast1" selected>IceCast1</option>
+                            <option value="IceCast2">IceCast2</option>
+                            <option value="IceCast3">IceCast3</option>
+                        </select>
+                    </div> *@
+
+                    <div class="mb-3">
+                        <label for="serverIp" class="form-label">Server IP / Name:</label>
+                        <input type="text" class="form-control" id="serverIp" placeholder="e.g., https://example.com" required>
+                    </div>
+                  @*   <div class="mb-3">
+                        <label for="audioQuality" class="form-label">Audio Quality:</label>
+                        <input type="text" class="form-control" id="audioQuality" placeholder="e.g., 128 Kbps" required>
+                    </div> *@
+                    <div class="mb-3">
+                        <label for="portNumber" class="form-label">Port Number:</label>
+                        <input type="number" class="form-control" id="portNumber" placeholder="e.g., 8108" required>
+                    </div>
+
+                   @*  <div class="mb-3">
+                        <label for="mountPoint" class="form-label">Mount Point:</label>
+                        <input type="text" class="form-control" id="mountPoint" placeholder="e.g., kthsam">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Password:</label>
+                        <input type="password" class="form-control" id="password" required>
+                    </div> *@
+                </form>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" id="btnAddStreamServer" class="btn btn-primary">Save Settings</button>
+                <button type="button" id="btnUpdateStreamServer" class=" d-none btn btn-primary">Update Settings</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="~/assets/js/jslogics/streamserver.js"></script>

@@ -1,0 +1,239 @@
+﻿@{
+    ViewData["Title"] = "Edit User";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .btn-soft {
+        background-color: #414e61; /* soft grey */
+        color: #f2efef;
+        border: none;
+    }
+
+        .btn-soft:hover {
+            background-color: #828a91;
+            color: #f2efef;
+        }
+
+    .choices[data-type*='select-multiple'] .choices__inner {
+        display: flex;
+        flex-direction: column;
+        background-color: transparent !important;
+        border: 1px solid #888; /* Optional border */
+        padding: 6px;
+        box-shadow: none;
+    }
+
+    .choices__list--multiple .choices__item {
+        display: none !important;
+    }
+
+
+    .choices__input {
+        background-color: transparent !important;
+        color: #fff;
+        border: none;
+        box-shadow: none;
+        outline: none;
+        font-size: 0.95rem;
+        padding: 6px 8px;
+        min-width: 120px;
+    }
+
+        .choices__input::placeholder {
+            color: #aaa;
+        }
+
+    .choices[data-type*='select-multiple'] .choices__list--multiple {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        background-color: transparent !important;
+        padding: 0;
+        margin: 0;
+    }
+
+    .selected-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 10px;
+    }
+
+    .selected-tag {
+        background-color: #0ea5e9;
+        color: #fff;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        display: flex;
+        align-items: center;
+    }
+
+        /* === REMOVE BUTTON IN TAG === */
+        .selected-tag .remove-tag {
+            margin-left: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            color: #fff;
+        }
+</style>
+<div class="container mt-n2">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+        <h2 class="main_title mb-1 m-0">Edit User</h2>
+        <a href="javascript:history.back()" class="btn btn-secondary">
+            <i class="bi bi-arrow-left me-1"></i> Back
+        </a>
+    </div>
+
+    <form class="w-100 h-100 d-flex flex-column full_height" id="frmCreateUser">
+
+
+        <div class="h-100 d-flex flex-column justify-content-between flex-grow-1">
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+                    <label for="firstName" class="form-label">First Name</label>
+                    <input type="text" class="form-control" required="" minlength="3" maxlength="50"
+                           id="firstName" placeholder="Enter first name">
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label for="lastName" class="form-label">Last Name</label>
+                    <input type="text" class="form-control" required="" minlength="3" maxlength="50"
+                           id="lastName" placeholder="Enter last name">
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label for="UserName" class="form-label">User Name</label>
+                    <input type="text" class="form-control" required="" minlength="3" maxlength="20"
+                           id="UserName" placeholder="Enter User Name">
+                    <div class="invalid-feedback">
+                        abc@email.com
+                    </div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label for="Email" class="form-label">Email Address</label>
+                    <input type="email" class="form-control" required="" minlength="8" maxlength="200"
+                           id="Email" placeholder="Enter email address">
+                    <div class="invalid-feedback">
+                        abc@email.com
+                    </div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label for="PhoneNumber" class="form-label">Phone Number</label>
+                    <input type="text" class="form-control" required="" minlength="8" maxlength="18"
+                           id="PhoneNumber" placeholder="Enter phone number">
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label for="ddlRoles" class="form-label">User Level</label>
+                    <select class="form-select" required aria-label="ddlRoles" id="ddlRoles">
+                    </select>
+                </div>
+
+
+
+                <div class="col-md-6 mb-3">
+                    <label for="ddlGroups" class="form-label">Assign Group</label>
+                    <select class="form-select" required aria-label="ddlGroups" id="ddlGroups">
+                    </select>
+                </div>
+
+
+                <div class="col-md-6 mb-3">
+                    <label for="Address" class="form-label">Address</label>
+
+                    <div class="position-relative d-flex align-items-center">
+                        <input type="text" class="form-control"
+                               id="Address" placeholder="Enter Address">
+                    </div>
+                </div>
+
+                <div class="col-md-4 mb-4">
+                    <label for="City" class="form-label">City</label>
+
+                    <div class="position-relative d-flex align-items-center">
+                        <input type="text" class="form-control"
+                               id="City" placeholder="Enter City">
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="State" class="form-label">State</label>
+
+                    <div class="position-relative d-flex align-items-center">
+                        <input type="text" class="form-control"
+                               id="State" placeholder="Enter State">
+                    </div>
+                </div>
+
+                <div class="col-md-4 mb-4">
+                    <label for="ZipCode" class="form-label">Zip Code</label>
+
+                    <div class="position-relative d-flex align-items-center">
+                        <input type="text" class="form-control"
+                               id="ZipCode" placeholder="Enter Zip Code">
+                    </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="StationList" class="form-label">Station</label>
+                    <select class="form-select" aria-label="StationList" id="StationList">
+                    </select>
+                    <div id="SelectedStationTags" class="selected-tags mt-2" style="display: none;"></div>
+                </div>
+                <div class="d-flex justify-content-start gap-2">
+                    <button type="submit" class="btn btn-primary" id="btnCreateUser">
+                        Update
+                    </button>
+                    <button type="button" class="btn btn-soft" id="ChangePassword">
+                        Change Password
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+    </form>
+</div>
+<div class="modal fade" id="ChangePassModel" tabindex="-1" aria-labelledby="ChangePassModelLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="ChangePassModelLabel">Change User Password</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+                <div class="form-group mb-3">
+                    <label for="SecurePass" class="form-label">Password</label>
+                    <div class="position-relative d-flex align-items-center">
+                        <input type="password" class="form-control pe-5" id="NewPass" autocomplete="off" placeholder="New password" minlength="8" maxlength="20">
+                        <i class="me-3 eye_icon bi bi-eye-slash togglePassword" aria-hidden="true"></i>
+                    </div>
+                </div>
+                <div class="form-group mb-3">
+                    <label for="SecurePass" class="form-label">Confirm Password</label>
+                    <div class="position-relative d-flex align-items-center">
+                        <input type="password" class="form-control pe-5" id="ConfirmPass" autocomplete="off" placeholder="Confirm password" minlength="8" maxlength="20">
+                        <i class="me-3 eye_icon bi bi-eye-slash togglePassword" aria-hidden="true"></i>
+                    </div>
+                </div>
+                @* <div class="mb-3">
+                <input type="text" class="form-control" maxlength="20" placeholder="New Password" id="NewPass">
+                </div>
+
+                <div class="mb-3">
+                <input type="text" class="form-control" maxlength="20" placeholder="Confirm Password" id="ConfirmPass">
+                </div> *@
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" id="btnModelCancel">Cancel</button>
+                <button type="button" class="btn btn-primary" id="btnChangePassword">Change Password</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+<script src="~/assets/js/jslogics/edituser.js"></script>

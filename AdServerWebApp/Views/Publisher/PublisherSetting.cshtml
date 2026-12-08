@@ -1,0 +1,285 @@
+﻿@{
+	ViewData["Title"] = "PublisherSetting";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+
+	.toggle-tab {
+		display: inline-flex;
+		border: 1px solid grey;
+		border-radius: 4px;
+		overflow: hidden;
+		width: 100px;
+		height: 30px;
+		font-weight: bold;
+		color: white;
+	}
+
+		.toggle-tab input[type="radio"] {
+			display: none;
+		}
+
+		.toggle-tab label {
+			flex: 1;
+			text-align: center;
+			line-height: 30px;
+			cursor: pointer;
+			background-color: transparent;
+			transition: background-color 0.3s, color 0.3s;
+		}
+
+		.toggle-tab input[type="radio"]#preRollOn:checked + label, .toggle-tab input[type="radio"]#midRollOn:checked + label {
+			background-color: #198754;
+			color: white;
+		}
+
+		.toggle-tab input[type="radio"]#preRollOff:checked + label, .toggle-tab input[type="radio"]#midRollOff:checked + label {
+			background-color: grey;
+			color: white;
+		}
+</style>
+<div class="container">
+	<div class="d-flex justify-content-between align-items-center mb-2">
+		<h2 class="main_title mb-1 m-0" id="page-heading">Publisher Setting</h2>
+
+		<a class="btn btn-primary btn-sm d-none" id="btnAdd">
+			<i class="bi bi-plus me-1"></i> Add Publisher
+		</a>
+
+	</div>
+	<div class="card p-4 mb-2">
+
+		<div class="mb-2">
+			<div class="d-flex justify-content-between align-items-center" id="toggleTableDiv">
+				<h5 class="mb-0">Publishers List</h5>
+				<i id="toggleTableIcon" class="bi bi-caret-right-fill" style="font-size: 1.3rem;"></i>
+			</div>
+			<div id="publisherTableContainer" class="mt-2 p-4" style="border:1px solid lightgray; border-radius:8px; display:none;">
+				<div class="d-flex justify-content-end mb-2">
+					<div style="width: 250px;">
+						<input type="text" id="searchPublisher" placeholder="Search Publisher..." class="form-control" />
+					</div>
+				</div>
+				<table id="publisherTable" class="table table-bordered">
+					<thead>
+						<tr>
+							<th>Status</th>
+							<th>Publisher</th>
+							<th>Actions</th>
+						</tr>
+					</thead>
+					<tbody id="publisherTableBody">
+					</tbody>
+				</table>
+				<div class=" text-end">
+					<button class="btn btn-primary btn-sm" id="btnSaveOrder">Save Order</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="card mb-2 p-4">
+
+		<h5 class=" mb-2 ">Ad Insertion Configuration</h5>
+
+		<div class="card-body mb-2" style="border:1px solid lightgray; border-radius:8px;">
+
+			<h6 class="mb-3">Preroll Settings</h6>
+			<div class="row mb-3 d-flex align-items-center">
+				<div class="col-md-6  d-flex align-items-center gap-2">
+					<div class="col-3"><label class="form-label mb-0 me-3">Enable Pre-roll Ads</label></div>
+					<div class="col-3">
+
+						<div class="toggle-tab">
+							<input type="radio" id="preRollOn" name="EnablePreRoll" value="true">
+							<label for="preRollOn">ON</label>
+
+							<input type="radio" id="preRollOff" name="EnablePreRoll" value="false" checked>
+							<label for="preRollOff">OFF</label>
+						</div>
+					</div>
+					<div class="col-6"></div>
+				</div>
+				<div class="col-md-6  d-flex align-items-center gap-2"></div>
+			</div>
+
+			<div class="row mb-3">
+				<div class="col-md-6  d-flex align-items-center gap-2">
+					<div class="col-3">
+						<label for="maxPreRollDuration" class="form-label">Max Pre-roll Duration *</label>
+					</div>
+					<div class="col-3">
+						<input type="number" class="form-control" id="maxPreRollDuration" value="30" />
+					</div>
+					<div class="col-3">
+						<select class="form-select" id="rollType">
+						</select>
+					</div>
+					<div class="col-3"></div>
+				</div>
+				<div class="col-md-6  d-flex align-items-center gap-2">
+					<div class="col-5">
+						<label for="preventAdditionalPreRolls" class="form-label">Duration to Prevent Additional Pre-roll *</label>
+					</div>
+					<div class="col-3">
+						<input type="number" class="form-control" id="preventAdditionalPreRolls" value="10" />
+					</div>
+					<div class="col-3">
+						<select class="form-select" id="preventpreroll">
+						</select>
+					</div>
+					<div class="col-1"></div>
+				</div>
+			</div>
+		</div>
+		<div class="card-body mb-2 " style="border:1px solid lightgray; border-radius:8px;">
+			<h6 class="mb-3 ">Midroll Settings</h6>
+			<div class="row mb-3 d-flex align-items-center">
+				<div class="col-md-6  d-flex align-items-center gap-2">
+					<div class="col-3"><label class="form-label mb-0 me-3">Enable Mid-roll Ads</label></div>
+					<div class="col-3">
+						<div class="toggle-tab">
+							<input type="radio" id="midRollOn" name="EnableMidRoll" value="true">
+							<label for="midRollOn">ON</label>
+
+							<input type="radio" id="midRollOff" name="EnableMidRoll" value="false" checked>
+							<label for="midRollOff">OFF</label>
+						</div>
+					</div>
+					<div class="col-6"></div>
+				</div>
+				<div class="col-md-6  d-flex align-items-center gap-2"></div>
+			</div>
+			<div class="row mb-3">
+				<div class="col-md-6  d-flex align-items-center gap-2">
+					<div class="col-3">
+						<label for="initializationType" class="form-label"> Initialization Type *</label>
+					</div>
+					<div style="min-width:300px">
+						<select class="form-select" id="initializationType">
+						</select>
+					</div>
+				</div>
+				<div class="col-md-6  d-flex align-items-center gap-2">
+					<div class="col-5">
+						<label class="form-label">Start Ads Metadata Text Trigger</label>
+					</div>
+					<div class="col-3">
+						<input type="text" class="form-control" id="startmetaDataText" placeholder="ADVERT_START" />
+					</div>
+					<div class="col-4">
+					</div>
+
+				</div>
+			</div>
+			<div class="row mb-3">
+				<div class="col-md-6  d-flex align-items-center gap-2">
+					<div class="col-3">
+						<label class="form-label">Stop Ads Metadata Text Trigger</label>
+					</div>
+					<div class="col-3">
+						<input type="text" class="form-control" id="stopmetaDataText" placeholder="ADVERT_STOP" />
+					</div>
+					<div class="col-6">
+					</div>
+
+				</div>
+				<div class="col-md-6  d-flex align-items-center gap-2">
+					<div class="col-5">
+						<label for="fromMetadata" class="form-label"> Expected Duration Type from Metadata *</label>
+					</div>
+					<div class="col-3">
+						<select class="form-select" id="fromMetadata">
+						</select>
+					</div>
+					<div class="col-4"></div>
+				</div>
+
+			</div>
+			<div class="row mb-3">
+				<div class="col-md-6  d-flex align-items-center gap-2">
+					<div class="col-3">
+						<label for="stopSetDuration" class="form-label">Default Stopset Duration </label>
+					</div>
+					<div class="col-3">
+						<input type="number" class="form-control" id="stopSetDuration" value="180" />
+					</div>
+					<div class="col-3">
+						<span id="defaultStopSet"></span>
+					</div>
+					<div class="col-3"></div>
+				</div>
+				<div class="col-md-6  d-flex align-items-center gap-2">
+					<div class="col-5">
+						<label for="padStartTime" class="form-label">Pad Start Time </label>
+					</div>
+					<div class="col-3">
+						<input type="number" class="form-control" id="padStartTime" value="0" />
+					</div>
+					<div class="col-3">
+						<span id="padStart"></span>
+					</div>
+					<div class="col-1"></div>
+				</div>
+			</div>
+
+		</div>
+		<div class=" text-end">
+			<button class="btn btn-primary btn-sm" id="btnSaveChanges">Save Changes</button>
+		</div>
+	</div>
+
+
+	<div class="modal fade" id="editPublisherModal" tabindex="-1" aria-labelledby="editPublisherModalLabel" aria-hidden="true">
+		<div class="modal-dialog modal-dialog-centered">
+			<div class="modal-content shadow-sm">
+				<div class="modal-header">
+					<h5 class="modal-title" id="editPublisherModalLabel">Edit Publisher Settings</h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+				</div>
+
+				<div class="modal-body">
+					<!-- Channel ID -->
+					<div class="mb-3">
+						<label for="channelId" class="form-label">Channel ID:</label>
+						<input type="number" class="form-control" id="channelId" placeholder="Enter channelId">
+					</div>
+
+					<!-- Publisher-Specific Metadata -->
+					<div class="mb-3">
+						<label for="publisherMetadata" class="form-label">Publisher-Specific Metadata:</label>
+						<input type="text" class="form-control" id="publisherMetadata" placeholder="Enter metadata">
+					</div>
+				</div>
+
+				<div class="modal-footer">
+					<button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+					<button type="button" class="btn btn-primary btn-sm btnUpdate">Save</button>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="modal fade" id="addNewPublisherModal" tabindex="-1" aria-labelledby="addNewPublisherModalLabel" aria-hidden="true">
+		<div class="modal-dialog modal-dialog-centered">
+			<div class="modal-content shadow-sm">
+				<div class="modal-header">
+					<h5 class="modal-title" id="addNewVersionModalLabel">Add New Publisher</h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+				</div>
+
+				<div class="modal-body">
+					<div class="mb-3">
+						<label for="publisherName" class="form-label">Publisher Name:</label>
+						<input type="text" class="form-control" id="publisherName" placeholder="Enter Publisher ">
+					</div>
+				</div>
+
+				<div class="modal-footer">
+					<button type="button" class="btn btn-primary btn-sm btnSavePublisher" id="">Save</button>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<script src="~/assets/js/jslogics/publishersetting.js"></script>

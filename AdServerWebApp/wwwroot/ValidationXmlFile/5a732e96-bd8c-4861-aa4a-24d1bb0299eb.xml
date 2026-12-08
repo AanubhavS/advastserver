@@ -1,0 +1,23 @@
+﻿<VAST version="3.0">
+	<Ad id="12345">
+		<InLine>
+			<AdSystem>MyAdServer</AdSystem>
+			<AdTitle>Sample Ad Title</AdTitle>
+			<Error>https://example.com/error</Error>
+			<Impression><![CDATA[https://example.com/impression]]></Impression>
+			<Creatives>
+				<Creative>
+					<Linear>
+						<!--//<Duration>00:00:30</Duration>-->
+						<TrackingEvents>
+							<Tracking event="start">https://example.com/tracking/start</Tracking>
+						</TrackingEvents>
+						<MediaFiles>
+							<MediaFile delivery="progressive" type="audio/mpeg" width="640" height="360">https://localhost:7168/Campain Audio Content/4d6c1d88-fc18-4347-bd47-b375b6096850_SampleAudio (6).mp3</MediaFile>
+						</MediaFiles>
+					</Linear>
+				</Creative>
+			</Creatives>
+		</InLine>
+	</Ad>
+</VAST>

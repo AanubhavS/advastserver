@@ -1,0 +1,31 @@
+﻿@{
+    ViewData["Title"] = "Clock";
+    Layout = "~/Views/Shared/_LayoutMain.cshtml";
+}
+
+<style>
+    html, body {
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+    }
+
+    .content-section {
+        padding: 0px 0px !important;
+    }
+    .iframe-container {
+        width: 100vw;
+        height: 100vh;
+    }
+
+    .iframe-container iframe {
+        width: 100%;
+        height: 100%;
+        border: none;
+    }
+</style>
+
+<div class="iframe-container">
+    <iframe src="https://r.cir.st/clock/index.cfm?stationcallsign=KDRI&authToken=AFA0A5B5-1E76-47A5-9F0A-99E50C8B9DA1"></iframe>
+</div>

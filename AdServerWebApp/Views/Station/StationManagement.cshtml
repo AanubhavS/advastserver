@@ -1,0 +1,99 @@
+﻿@{
+    ViewData["Title"] = "Station Management";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .btn, .form-control, .form-select {
+        border-radius: 4px !important;
+        padding: 14px 10px !important;
+    }
+</style>
+<div class="container">
+
+    <div class="mb-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="main_title mb-1">Station Management</h2>
+            <button type="button" class="btn btn-primary" id="AddStation">
+                <i class="bi bi-plus-lg me-1"></i> Add Station
+            </button>
+        </div>
+    </div>
+    
+
+    <div class="card p-4">
+        <div class="mb-3 d-flex gap-3">
+           @*  <div class="form-check">
+                <input class="form-check-input channel-type-radio" type="checkbox" id="chkAll" data-type="All" checked>
+                <label class="form-check-label" for="chkAll">All</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input channel-type-radio" type="checkbox" id="chkMobile" data-type="Mobile">
+                <label class="form-check-label" for="chkMobile">Only mobile Station</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input channel-type-radio" type="checkbox" id="chkStream" data-type="Stream">
+                <label class="form-check-label" for="chkStream">Only Stream Station</label>
+            </div> *@
+        </div>
+        <table class="table table-bordered stationManagement" id="tblStationList">
+            <thead>
+                <tr>
+                    <th width="5%">ID</th>
+                    <th width="10%">Station </th>
+                    <th width="25%">Description</th>
+                    <th width="15%">Group</th>
+                    <th width="10%">Created</th>
+                    <th width="10%">Source</th>
+                    <th width="10%">Status</th>
+                    <th width="14%">Actions</th>
+                </tr>
+            </thead>
+            <tbody id="tblStationListBody">
+                <!-- Repeat rows as needed -->
+            </tbody>
+        </table>
+    </div>
+</div>
+<div>
+    <div class="modal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <!-- made it larger to fit table -->
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Map Server</h5>
+
+                </div>
+                <div class="modal-body">
+                    <table class="table table-bordered" id="tblServerList">
+                        <thead>
+                            <tr>
+                                <th style="width:15%;">Sr.No.</th>
+                                <th style="width:70%;">Station</th>
+                                <th style="width:15%;"><input type="checkbox" id="selectAllServer" /></th>
+                            </tr>
+                        </thead>
+                        <tbody id="tblServerListBody">
+                        </tbody>
+                    </table>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary close-btn" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary btn-save">Save changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+<script>
+    document.querySelectorAll('.single-check').forEach(chk => {
+        chk.addEventListener('change', function () {
+            if (this.checked) {
+                document.querySelectorAll('.single-check').forEach(other => {
+                    if (other !== this) other.checked = false;
+                });
+            }
+        });
+    });
+</script>
+<script src="~/assets/js/jslogics/stationmanagement.js"></script>

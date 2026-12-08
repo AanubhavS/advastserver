@@ -1,0 +1,27 @@
+﻿@{
+	ViewData["Title"] = "Station Clock List";
+	Layout = "~/Views/Shared/_LayoutMain.cshtml";
+}
+
+<main class="main-wrapper">
+	<div class="clock_body" style="
+                --data-header: #fff;
+                --data-value: #d5a609;
+                --bg-clock-body: #364b60;
+                --clock-dial: #ffffff;
+                --clock-minutes: #000000;
+                --clock-seconds: #ff0000;
+                --clock-bezal: #d0d0d0;
+                --digital-clock: #ff9f1a;
+			">
+
+		<div class="px-3">
+            <div id="stationClockContainer" class="row g-3 py-4">
+                <!-- Cards will be loaded here by stationClock.js -->
+            </div>
+		</div>
+	</div>
+</main>
+<script src="~/assets/js/jslogics/StationClock.js"></script>
+
+

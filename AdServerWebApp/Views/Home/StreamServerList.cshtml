@@ -1,0 +1,39 @@
+﻿@{
+    ViewData["Title"] = "StreamServerList";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    select option {
+        background-color: #3f4046;
+        color: white;
+    }
+</style>
+
+<div class="container">
+    <div class="mb-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="main_title mb-1">Stream Server List</h2>
+        </div>
+    </div>
+
+    <div class="card p-4">
+        <table id="tblStreamServerList" class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Sr.No.</th>
+                    <th>Server name</th>
+                    <th>Mount Point</th>
+                    <th>Port</th>
+                    <th>Password</th>
+                    <th>CId</th>
+                    <th>Listeners</th>
+                </tr>
+            </thead>
+            <tbody id="tblStreamServerListBody">
+               
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script src="~/assets/js/jslogics/streamserverlist.js"></script>

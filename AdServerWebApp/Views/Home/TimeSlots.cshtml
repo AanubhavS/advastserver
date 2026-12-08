@@ -1,0 +1,137 @@
+﻿
+@{
+    ViewData["Title"] = "TimeSlots";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .btn, .form-control, .form-select {
+        border-radius: 4px !important;
+        padding: 4px 10px !important;
+    }
+
+</style>
+<div class="container">
+    <div class="row">
+        <h2>
+            Set Ad Time Slots
+        </h2>
+    </div>
+    <div class="card p-4">
+        <table class="table table-bordered" id="timeSlotsList">
+            <thead>
+                <tr>
+                    <th width="5%"><input type="checkbox"/></th>
+                    <th width="40%">Title </th>
+                    <th width="10%">Pre-roll</th>
+                    <th width="10%">Mid-roll</th>
+                    <th width="10%">Post-roll</th>
+                    <th width="10%">Duration</th>
+                    <th width="15%">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td> <input type="checkbox" /> </td>
+                    <td>FM NewsTalk 92.7 and AM 1450 KOBE - Talk Done Right</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>00:00:00</td>
+                    <td><button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#adsTimeSlotModal">Add Time Slot</button></td>
+                   
+
+                </tr>
+                <tr>
+                    <td> <input type="checkbox" /> </td>
+                    <td>Chatterbring Episode1</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>00:00:00</td>
+                    <td>
+                        <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#adsTimeSlotModal">Add Time Slot</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td> <input type="checkbox" /> </td>
+                    <td>Chatterbring Episode2</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>00:00:00</td>
+                    <td>
+                        <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#adsTimeSlotModal">Add Time Slot</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td> <input type="checkbox" /> </td>
+                    <td>Chatterbring Episode3</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>00:00:00</td>
+                    <td>
+                        <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#adsTimeSlotModal">Add Time Slot</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td> <input type="checkbox" /> </td>
+                    <td>Chatterbring Episode4</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>00:00:00</td>
+                    <td>
+                        <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#adsTimeSlotModal">Add Time Slot</button>
+                    </td>
+                </tr>
+                <!-- Repeat rows as needed -->
+            </tbody>
+        </table>
+    </div>
+</div>
+<div class="modal fade" id="adsTimeSlotModal" tabindex="-1" aria-labelledby="adsTimeSlotModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content p-3">
+            <div class="modal-header">
+                <h5 class="modal-title" id="adsTimeSlotModalLabel">Set Ads Time Slots <i class="bi bi-question-circle ms-2" title="Set when ads appear. If not set, Smart PodAds Point (SPP) will be used."></i></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+                <p class="text-muted small">If no specific time is set for a time slot, ads will be inserted at a Smart PodAds Point (SPP).</p>
+
+                <!-- Pre-roll -->
+                <div class="d-flex align-items-center gap-2 mb-3">
+                    <input class="form-check-input mt-0" type="checkbox" id="preRollCheck">
+                    <label class="form-check-label me-2" for="preRollCheck" style="white-space: nowrap;">Pre-roll</label>
+                    <input type="text" class="form-control border-0 border-bottom" placeholder="hh:mm:ss" id="preRollTime" disabled>
+                </div>
+
+                <!-- Mid-roll -->
+                <div class="mb-3">
+                    <div class="d-flex align-items-center gap-2 mb-1">
+                        <input class="form-check-input mt-0" type="checkbox" id="midRollCheck">
+                        <label class="form-check-label me-2" for="midRollCheck" style="white-space: nowrap;">Mid-roll</label>
+                        <input type="text" class="form-control border-0 border-bottom" placeholder="Type hh:mm:ss and press ENTER to add" id="midRollTime" disabled>
+                    </div>
+                    <div class="form-text">High value ads position. Max 20 mid-rolls.</div>
+                </div>
+
+                <!-- Post-roll -->
+                <div class="d-flex align-items-center gap-2 mb-3">
+                    <input class="form-check-input mt-0" type="checkbox" id="postRollCheck">
+                    <label class="form-check-label me-2" for="postRollCheck" style="white-space: nowrap;">Post-roll</label>
+                    <input type="text" class="form-control border-0 border-bottom" placeholder="hh:mm:ss" id="postRollTime" disabled>
+                </div>
+            </div>
+
+
+            <div class="modal-footer">
+                <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button class="btn btn-primary">Save</button>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="~/assets/js/jslogics/timeslots.js"></script>

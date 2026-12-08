@@ -1,0 +1,99 @@
+﻿@{
+	ViewData["Title"] = "VastApiLog";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+	#tblVastApiLog thead th {
+		text-align: center;
+	}
+
+	#tblVastApiLog td {
+		vertical-align: middle;
+		text-align: center;
+	}
+
+	.main_title {
+		font-size: 1.5rem;
+		font-weight: 600;
+	}
+
+	#logDate {
+		color: white;
+		background-color: #212529; /* dark background */
+		border: 1px solid white;
+	}
+
+		#logDate::-webkit-calendar-picker-indicator {
+			filter: invert(1); /* makes the calendar icon white */
+		}
+</style>
+
+<div class="container">
+    <div class="mb-4">
+        <div class="d-flex justify-content-between align-items-center mb-4 flex-column flex-md-row text-center text-md-start">
+            <h2 class="main_title mb-2 mb-md-0">VAST API Logs</h2>
+        </div>
+    </div>
+
+    <div class="card p-4">
+        <div class="mb-3">
+            <label for="logDate" class="form-label fw-bold">Filter by Request Date:</label>
+            <input type="date" id="logDate" class="form-control" style="max-width: 250px;">
+        </div>
+
+        <!-- Responsive button group -->
+        <div class="mb-3 row gx-2 gy-2">
+            <div class="col-12 col-sm-6 col-md-auto">
+                <button id="btnExportCsv" class="btn btn-primary w-100">Export CSV</button>
+            </div>
+            <div class="col-12 col-sm-6 col-md-auto">
+                <button id="btnExportExcel" class="btn btn-success w-100">Export Excel</button>
+            </div>
+            <div class="col-12 col-sm-6 col-md-auto">
+                <button id="btnExportPdf" class="btn btn-danger w-100">Export PDF</button>
+            </div>
+            <div class="col-12 col-sm-6 col-md-auto">
+                <button id="btnPrint" class="btn btn-secondary w-100">Print</button>
+            </div>
+        </div>
+
+        <!-- Table -->
+        <div class="table-responsive">
+            <table id="tblVastApiLog" class="table table-bordered w-100">
+                <thead>
+                    <tr>
+                        <th>Sr. No.</th>
+                        <th>Request Id</th>
+                        <th>Status Code</th>
+                        <th>Request Time</th>
+                        <th>Response Time</th>
+                        <th>Execution Time (ms)</th>
+                        <th>Vast Version</th>
+                        <th>Valid</th>
+                    </tr>
+                </thead>
+                <tbody id="tblVastApiLogBody">
+                    <!-- JS will populate this -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Responsive and Smaller Chart -->
+        <div class="mt-4">
+            <h5 class="fw-bold mb-3">Total API Requests Count (By Date)</h5>
+            <div class="position-relative" style="width: 100%; overflow-x: auto;">
+                <canvas id="apiLogChart" style="width: 100%; height: 250px;"></canvas>
+                <div id="totalRequests" class="text-primary fw-bold text-center mt-3">
+                    Total Requests: 0
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="~/assets/js/jslogics/VastApiLog.js"></script>

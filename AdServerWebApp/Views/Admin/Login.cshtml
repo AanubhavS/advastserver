@@ -1,0 +1,30 @@
+﻿@{
+    ViewData["Title"] = "Admin Login";
+    Layout = "~/Views/Shared/_LoginLayout.cshtml";
+}
+<form class="auth_form  d-flex flex-column justify-content-center" id="frmAdminLogin">
+
+    <div class="logo_auth" style="margin-left: -10px;max-width:300px !important;">
+        <img src="~/assets/img/logo-lg-white.png" alt="logo-lg">
+    </div>
+
+    <div class="auth_inputs">
+        <h2 class="mb-4 main_title">Admin Login</h2>
+
+        <div class="form-group mb-2">
+            <label for="SecureName" class="form-label">User name/email</label>
+            <input type="text" class="form-control" id="SecureName" placeholder="Username or Email address" required minlength="3" maxlength="200">
+        </div>
+
+        <div class="form-group mb-4">
+            <label for="SecurePass" class="form-label">Password</label>
+            <div class="position-relative d-flex align-items-center">
+                <input type="password" class="form-control pe-5" id="SecurePass" autocomplete="off" placeholder="Password" required minlength="7" maxlength="100">
+                <i class="me-3 eye_icon bi bi-eye-slash togglePassword" aria-hidden="true"></i>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary mb-3 w-100">Login</button>
+    </div>
+</form>
+<script src="~/assets/js/jslogics/adminlogin.js"></script>

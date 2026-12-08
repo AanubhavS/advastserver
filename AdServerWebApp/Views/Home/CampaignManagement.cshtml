@@ -1,0 +1,110 @@
+﻿@{
+    ViewData["Title"] = "CampaignManagement";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<style>
+    #tblGroupListBody td:last-child {
+        vertical-align: middle;
+    }
+
+    #tblGroupList thead th:nth-child(1) {
+        min-width: 10px !important;
+        max-width: 10px !important;
+        width: 10px !important;
+    }
+
+    #tblGroupListBody td:nth-last-child(2):has(span) {
+        vertical-align: middle;
+        text-align: center;
+    }
+
+    td span.text-break {
+        max-width: 190px !important;
+        width: 190px !important;
+        min-width: 190px !important;
+    }
+
+    .toggle-switch {
+        position: relative;
+        display: inline-block;
+        width: 40px;
+        height: 15px;
+    }
+
+        .toggle-switch input {
+            display: none;
+        }
+
+        .toggle-switch .slider {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .toggle-switch input:checked + .slider {
+            background-color: #3bacf8;
+        }
+
+        .toggle-switch .slider:before {
+            content: '';
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background-color: white;
+            border-radius: 50%;
+            transition: 0.3s;
+        }
+
+        .toggle-switch input:checked + .slider:before {
+            transform: translateX(25px);
+        }
+
+</style>
+<div class="container">
+    <div class="mb-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="main_title mb-1">Campaign Management</h2>
+            <button type="button" class="btn btn-primary btn-sm" id="AddCampaign">
+                <i class="bi bi-plus-lg me-1"></i> Add Campaign
+            </button>
+        </div>
+    </div>
+
+    <!-- Start: Users List datatable -->
+    @* <div class="row  bg-primary p-2  ms-0 me-0 mb-1 "> Active Campaigns for Bravo Mic Communications</div> *@
+    <div class="card p-4">
+        <table id="tblCampaignSettingList" class="table table-bordered" width="100%">
+            <thead>
+                <tr>
+                    <th>Sr. No.</th>
+                    <th>Campaign Name</th>
+                    <th>Client Name</th>
+                    <th>Start Date</th>
+                    <th>Expiration Date</th>
+                    <th>Impressions</th>
+                    <th>Status</th>
+                    <th>Action</th> <!-- Add this line -->
+                </tr>
+            </thead>
+            <tbody id="tblCampaignSettingListBod">
+                <!-- tbody will be populated by JS -->
+            </tbody>
+        </table>
+
+        <div class="row">
+            <div class="col-auto">
+            </div>
+        </div>
+    </div>
+
+    <!-- End: Users List datatable-->
+</div>
+<script src="~/assets/js/jslogics/campaignmanagement.js"></script>

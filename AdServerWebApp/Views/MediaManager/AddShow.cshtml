@@ -1,0 +1,96 @@
+﻿@{
+    ViewData["Title"] = "Add Show";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    #bannerPreview {
+        width: 100%;
+        height: 250px;
+        border: 2px dashed #ced4da;
+        border-radius: 8px;
+        padding: 10px;
+        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+</style>
+<div class="container mt-n2">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+        <h2 class="main_title mb-1 m-0" id="page-heading">Add Show</h2>
+        <a href="~/home/shows" class="btn btn-secondary">
+            <i class="bi bi-arrow-left me-1"></i> Back
+        </a>
+    </div>
+
+    <!-- Start: Add show -->
+    <form id="addShowForm">
+        <div class="row">
+            <!-- Left side: form fields -->
+            <div class="col-md-8">
+                <div class="row mb-3">
+                    <div class="col-md-6 mb-3 mb-md-0">
+                        <label for="txtShowName" class="form-label">Show Name</label>
+                        <input type="text" class="form-control" id="txtShowName" minlength="3" maxlength="100" placeholder="Enter show name" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="ddlShowType" class="form-label">Show Type</label>
+                        <select class="form-select" id="ddlShowType">
+                            
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6 mb-3 mb-md-0">
+                        <label for="ddlShowGroup" class="form-label">Show Group</label>
+                        <select class="form-select" id="ddlShowGroup">
+                            
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="ddlPublisher" class="form-label">Publisher</label>
+                        <select class="form-select" id="ddlPublisher">
+                            <option selected disabled value="">Select publisher</option>
+                            <option value="1">Publisher 1</option>
+                            <option value="2">Publisher 2</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6 mb-3 mb-md-0">
+                        <label for="ddlStation" class="form-label">Station</label>
+                        <select class="form-select" id="ddlStation">
+                            
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="showBanner" class="form-label">Show Banner</label>
+                        <input class="form-control mb-2" type="file" id="showBanner" accept="image/*">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right side: image upload + preview -->
+            <div class="col-md-4">
+                <label class="form-label mb-2">Banner Preview</label>
+                <!-- Image preview box -->
+                <div id="bannerPreview">
+                    <span class="text-muted">No image selected</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Button section with Back, Cancel, and Add Show buttons -->
+        <div class="mt-4 d-flex justify-content-between">
+            <div>
+                <button type="reset" class="btn btn-secondary d-none" id="btnCancel">Reset</button>
+                <button type="submit" id="btnAddShow" disabled class="btn btn-primary">Add Show</button>
+            </div>
+        </div>
+    </form>
+    <!-- End: Add show -->
+</div>
+
+<script src="~/assets/js/jslogics/addshow.js"></script>

@@ -1,0 +1,182 @@
+﻿
+@{
+    ViewData["Title"] = "CampaignReport";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    input[type="date"] {
+        background-color: #1e1f22;
+        border: 1px solid #555;
+        color: #fff !important;
+    }
+
+    .date-time-css::-webkit-calendar-picker-indicator {
+        filter: invert(1);
+        cursor: pointer;
+    }
+
+    .badge-status {
+        display: inline-block;
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-weight: 600;
+        font-size: 0.7rem;
+        letter-spacing: 0.3px;
+        text-align: center;
+        transition: all 0.3s ease-in-out;
+    }
+
+   
+    .badge-completed {
+        background-color: rgba(0, 128, 96, 0.2);
+        color: #00c896;
+        border: 1px solid rgba(0, 200, 150, 0.4);
+        box-shadow: 0 0 8px rgba(0, 200, 150, 0.4);
+    }
+
+ 
+    .badge-inprogress {
+        background-color: rgba(0, 128, 255, 0.15);
+        color: #4da6ff;
+        border: 1px solid rgba(77, 166, 255, 0.4);
+        box-shadow: 0 0 8px rgba(77, 166, 255, 0.4);
+    }
+
+  
+    .badge-paused {
+        background-color: rgba(255, 140, 0, 0.15);
+        color: #ffa64d;
+        border: 1px solid rgba(255, 166, 77, 0.4);
+        box-shadow: 0 0 8px rgba(255, 166, 77, 0.4);
+    }
+
+   
+    .badge-draft {
+        background-color: rgba(128, 128, 128, 0.15);
+        color: #9ca3af;
+        border: 1px solid rgba(156, 163, 175, 0.4);
+        box-shadow: 0 0 8px rgba(156, 163, 175, 0.3);
+    }
+
+   
+ /*    .badge-status:hover {
+        transform: scale(1.05);
+        filter: brightness(1.2);
+    }
+ */
+
+</style>
+<div class="container mt-4">
+    <div class="mb-4 d-flex align-items-center justify-content-between">
+        <h2 class="main_title mb-2">Campaign Report</h2>
+    </div>
+
+    <!-- Date Range Card -->
+    <div class="card bg-dark text-white shadow rounded-3 mb-4">
+        <div class="card-body">
+            <h5 class="card-title mb-3">Select Date Range</h5>
+
+            <div class="row g-3">
+                <!-- Start Date -->
+                <div class="col-md-6">
+                    <label for="startDate" class="form-label">Start Date</label>
+                    <input type="date" id="startDate" name="startDate" class="form-control date-time-css" />
+                </div>
+
+                <!-- End Date -->
+                <div class="col-md-6">
+                    <label for="endDate" class="form-label">End Date</label>
+                    <input type="date" id="endDate" name="endDate" class="form-control date-time-css" />
+                </div>
+            </div>
+
+            <div class="mt-4 d-flex gap-2">
+             
+                <button class="btn btn-success genrep">
+                    <i class="bi bi-file-earmark-text"></i> Generate Report
+                </button>
+            </div>
+        </div>
+
+    </div>
+    <!-- Metric Cards -->
+    <div class="row g-3 mb-4 rep d-none">
+      
+        <div class="col-md-4">
+            <div class="card bg-dark text-white shadow text-center p-3">
+                <h6>REVENUE</h6>
+                <h3>$24,580</h3>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-dark text-white shadow text-center p-3">
+                <h6>IMPRESSIONS</h6>
+                <h3>7,234</h3>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-dark text-white shadow text-center p-3">
+                <h6>PERCENT COMPLETED</h6>
+                <h3>20%</h3>
+            </div>
+        </div>
+    </div>
+    <div class="rep d-none">
+        <!-- Table -->
+        <div class="card bg-dark text-white mt-4">
+            <div class="card-body">
+                <table class="table table-dark table-hover text-white">
+                    <thead>
+                        <tr>
+                        <th>Client Name</th>
+                        <th>Revenue</th>
+                        <th>Impressions</th>
+                        <th>CPM IIOrder/Actual</th>
+                        <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                        <td>Nike Inc.</td>
+                        <td>$8,450</td>
+                        <td>425,000</td>
+                        <td>$19.88 / $19.88</td>
+                            <td><span class="badge-status badge-completed">Completed</span></td>
+                        </tr>
+                        <tr>
+                        <td>Coca-Cola</td>
+                        <td>$6,250</td>
+                        <td>312,500</td>
+                        <td>$20.00 / $20.00</td>
+                            <td><span class="badge-status badge-inprogress">In Progress</span></td>
+                        </tr>
+                        <tr>
+                        <td>Apple Inc.</td>
+                        <td>$5,800</td>
+                        <td>290,000</td>
+                        <td>$20.00 / $20.00</td>
+                            <td><span class="badge-status badge-paused">Paused</span></td>
+                        </tr>
+                        <tr>
+                        <td>Amazon</td>
+                        <td>$4,080</td>
+                        <td>218,390</td>
+                        <td>$18.68 / $18.68</td>
+                            <td><span class="badge-status badge-draft">Draft</span></td>
+                        </tr>
+                       
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+  
+</div>
+
+                        <script>
+                            $(document).ready(function () {
+                                $('.genrep').click(function () {
+                                    $('.rep').removeClass('d-none');
+                                });
+                            });
+                        </script>

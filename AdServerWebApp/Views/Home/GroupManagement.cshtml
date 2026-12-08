@@ -1,0 +1,141 @@
+﻿@{
+    ViewData["Title"] = "Group Management";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    #tblGroupListBody td:last-child {
+        vertical-align: middle;
+    }
+
+    #tblGroupList thead th:nth-child(1) {
+        min-width: 10px !important;
+        max-width: 10px !important;
+        width: 10px !important;
+    }
+
+    #tblGroupListBody td:nth-last-child(2):has(span) {
+        vertical-align: middle;
+        text-align: center;
+    }
+
+    td span.text-break {
+        max-width: 190px !important;
+        width: 190px !important;
+        min-width: 190px !important;
+    }
+
+    .toggle-switch {
+        position: relative;
+        display: inline-block;
+        width: 40px;
+        height: 15px;
+    }
+
+        .toggle-switch input {
+            display: none;
+        }
+
+        .toggle-switch .slider {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .toggle-switch input:checked + .slider {
+            background-color: #3bacf8;
+        }
+
+        .toggle-switch .slider:before {
+            content: '';
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background-color: white;
+            border-radius: 50%;
+            transition: 0.3s;
+        }
+
+        .toggle-switch input:checked + .slider:before {
+            transform: translateX(25px);
+        }
+
+</style>
+<div class="container">
+    <div class="mb-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="main_title mb-1">Group Management</h2>
+            <button type="button" class="btn btn-primary" id="AddGroup">
+                <i class="bi bi-plus-lg me-1"></i> Add Group
+            </button>
+        </div>
+    </div>
+
+    <!-- Start: Users List datatable -->
+
+    <div class="card p-4">
+        <table id="tblGroupSettingList" class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Sr. No.</th>
+                    <th>Group Name</th>
+                    <th>Streams</th>
+                    <th>Podcasts</th>
+                    <th>Ad Management</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="tblGroupSettingListBody">
+            </tbody>
+        </table>
+    </div>
+
+    <!-- End: Users List datatable-->
+</div>
+<div class="modal fade" id="CreateUserGroupModal" tabindex="-1" aria-labelledby="CreateUserGroupModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="CreateUserGroupModalLabel">Create User Group</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label for="UserGroupName" class="form-label">Group Name</label>
+                    <input type="text" class="form-control" id="UserGroupName" placeholder="Enter group name" maxlength="100" required />
+                </div>
+
+                <div class=" mb-3">
+                    <input type="checkbox" checked data-toggle="toggle" id="AllowPodcast" checked>
+                    <label class="form-check-label" for="AllowPodcast">Allow Podcast</label>
+                </div>
+
+                <div class="mb-3">
+                    <input type="checkbox" checked data-toggle="toggle" id="AllowStream" checked>
+
+                    <label class="form-check-label" for="AllowStream">Allow Stream</label>
+                </div>
+
+                <div class="mb-3">
+                    <input type="checkbox" checked data-toggle="toggle" id="AllowInternalAdManagement" checked>
+
+
+                    <label class="form-check-label" for="AllowInternalAdManagement">Allow Internal Ad Management</label>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" id="btnCreateUserGroup">Create Group</button>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="~/assets/js/jslogics/groupsettings.js"></script>

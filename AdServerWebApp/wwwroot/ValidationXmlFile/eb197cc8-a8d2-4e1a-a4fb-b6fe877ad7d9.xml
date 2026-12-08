@@ -1,0 +1,4 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<VAST xmlns="http://www.iab.com/VAST" version="4.0">
+	<Error><![CDATA[https://example.com/vast/error/100]]></Error>
+</VAST>

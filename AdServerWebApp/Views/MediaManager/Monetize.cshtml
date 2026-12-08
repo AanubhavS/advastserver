@@ -1,0 +1,303 @@
+﻿@{
+	ViewData["Title"] = "Monetize";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+	.small-icon {
+		font-size: 0.6rem;
+		vertical-align: middle;
+		margin-right: 6px;
+	}
+
+	.date-time-css::-webkit-calendar-picker-indicator {
+		filter: invert(1);
+		cursor: pointer;
+	}
+
+	.calendar-table td.active {
+		background-color: yellow !important;
+	}
+
+	.custom-validation {
+		color: #dc3545; /* Bootstrap "danger" red */
+		font-size: 0.9rem;
+		margin-top: 0.5rem;
+		font-weight: normal;
+		text-align: left;
+		padding: 0;
+		background: none;
+		border: none;
+		box-shadow: none;
+	}
+
+	#eventListWrapper {
+		max-height: calc(5 * 2.3rem); /* ≈ 10 rows; tweak as you like   */
+
+		overflow-y: auto; /* vertical scrollbar appears     */
+	}
+
+	/* ───────── List-item appearance ───────── */
+
+	#eventList li.list-group-item {
+		background: #fff; /* white card                     */
+
+		color: #212529; /* dark text                      */
+
+		border: 1px solid #dee2e6;
+		border-radius: .25rem;
+		font-size: .875rem;
+		padding: .4rem .75rem;
+		margin-bottom: .25rem;
+	}
+</style>
+<div class="container ">
+	<div class="mb-4">
+		<div class="row">
+			<div class="col-6">
+				<h2 class="main_title mb-1">Monetize</h2>
+			</div>
+			<div class="col-6 d-flex justify-content-end gap-2">
+				<div>
+					<a href="/MediaManager/MonetizeSettings" class="btn btn-secondary btn-sm" id="back">
+						<i class="bi bi-arrow-left me-1"></i> Back
+					</a>
+				</div>
+
+			</div>
+		</div>
+	</div>
+	<div class="card border-1 mb-2 ">
+		<div class="card-body bg-transparent text-light">
+			<div class="row">
+				<div class="col-md-6 mb-2">
+					<label class="form-label fw-bold">Name: * </label>
+					<div class="custom-select-wrapper">
+						<input type="text" class="form-control w-75" id="name" placeholder="Enter name" />
+					</div>
+				</div>
+				<div class="col-md-6 mb-2">
+					<label class="form-label fw-bold">Advertiser:*</label>
+					<div class="custom-select-wrapper w-75">
+						<select class="form-select" id="ddlPublisher">
+							<option selected value="">Select publisher</option>
+							<option value="1">Publisher 1</option>
+							<option value="2">Publisher 2</option>
+						</select>
+					</div>
+				</div>
+				<div class="col-md-6 mb-2">
+					<div class="col-md-12 mb-2 d-flex justify-content-start gap-2">
+						<div class="d-flex justify-content-around gap-1 ">
+							<input class="form-check-input" type="checkbox" id="generateReport" checked />
+							<label class="form-label" for="generateReport">Generate report when campaign ends</label>
+						</div>
+
+					</div>
+				</div>
+			</div>
+
+		</div>
+	</div>
+	<div class="card border-1 mb-2" id="Budget">
+		<div class="card-body bg-transparent text-light">
+			<div class="row">
+				<div class="col-md-5 mb-2">
+					<label class="form-label fw-bold">Budget : * </label>
+					<div class="col-md-12 mb-2 d-flex justify-content-start gap-2 ">
+
+						<div class="d-flex justify-content-around gap-1 ">
+							<input class="form-check-input" type="radio" value="1" id="forUnlimited" name="numberOfImpressions" />
+							<label class="form-label " for="forUnlimited">Unlimited number of impressions</label>
+						</div>
+						<div class="d-flex justify-content-around gap-1">
+							<input class="form-check-input" type="radio" value="2" id="forFixed" name="numberOfImpressions" checked />
+							<label class="form-label " for="forFixed">Fixed number of impressions</label>
+						</div>
+
+					</div>
+				</div>
+				<div class="col-md-3 mb-2">
+					<label class="form-label fw-bold">eCPM : * </label>
+					<div class="input-group w-50">
+						<span class="input-group-text">$</span>
+						<input type="number" class="form-control" placeholder="0.00">
+					</div>
+				</div>
+				<div class="col-md-4 mb-2">
+					<label class="form-label fw-bold">Pacing: * </label>
+					<div class="col-md-12 mb-2 d-flex justify-content-start gap-2">
+						<div class="d-flex justify-content-around gap-1 ">
+							<input class="form-check-input" type="radio" value="1" id="forFast" name="Pacing" checked />
+							<label class="form-label " for="forFast">As fast as possible</label>
+						</div>
+						<div class="d-flex justify-content-around gap-1">
+							<input class="form-check-input" type="radio" value="2" id="forEvenly" name="Pacing" />
+							<label class="form-label " for="forEvenly">Evenly</label>
+						</div>
+
+					</div>
+				</div>
+			</div>
+
+		</div>
+	</div>
+	<div class="card border-1 mb-2" id="Schedule">
+		<div class=" px-3 py-2 fw-bold text-light">Schedule * </div>
+		<div class="card-body bg-transparent text-light">
+			<div class="row">
+				<div class="col-md-8 mb-2">
+					<div class="col-md-12 mb-2 d-flex justify-content-start gap-2">
+						<div class="d-flex justify-content-around gap-1 ">
+							<input class="form-check-input" type="radio" id="forNow" name="Schedule" />
+							<label class="form-label " for="forNow">Start Now</label>
+						</div>
+						<div class="d-flex justify-content-around gap-1">
+							<input class="form-check-input" type="radio" value="Fixed" id="forScheduled" name="Schedule" />
+							<label class="form-label " for="forScheduled">Scheduled Start</label>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-6 mb-2 d-none " id="SartEndDate">
+					<div class="col-md-12 mb-2 d-flex justify-content-start gap-2 ">
+						<div class="">
+							<label class="form-label">Start Date</label>
+							<input type="date" id="startDate" class="form-control date-time-css" />
+						</div>
+						<div class="">
+							<label class="form-label">End Date</label>
+							<input type="date" id="endDate" class="form-control date-time-css" />
+						</div>
+					</div>
+				</div>
+				<div class="d-flex justify-content-between mb-2">
+					<button id="prevWeek" class="btn btn-secondary btn-sm">Previous Week</button>
+					<div><strong id="currentWeekDisplay"></strong></div>
+					<button id="nextWeek" class="btn btn-secondary btn-sm">Next Week</button>
+				</div>
+				<!-- Calendar Grid -->
+				<div id="calendar">
+					<table id="calendarTable" class="table table-bordered calendar-table">
+						<thead>
+							<tr>
+								<th>Time</th>
+								<th>Mon</th>
+								<th>Tue</th>
+								<th>Wed</th>
+								<th>Thu</th>
+								<th>Fri</th>
+								<th>Sat</th>
+								<th>Sun</th>
+							</tr>
+						</thead>
+						<tbody id="calendarBody">
+							<!-- Time rows inserted by jQuery -->
+						</tbody>
+					</table>
+				</div>
+
+				<!-- Event List Section -->
+				<div class="">
+					<div class="fw-bold mb-2">Scheduled Events</div>
+					<div id="eventListWrapper">
+						<ul id="eventList" class="list-group "></ul>
+					</div>
+				</div>
+			</div>
+
+		</div>
+	</div>
+	<div class="card border-1 mb-2" id="Audience">
+		<div class=" px-3 py-2 fw-bold text-light">Audience</div>
+		<div class="card-body bg-transparent text-light">
+			<div class="row">
+				<div class="col-md-6 mb-2">
+					<label class="form-label fw-bold">Shows: * </label>
+					<div class="custom-select-wrapper w-75">
+						<select class="form-select" id="ddlShow">
+							<option selected value="">Show </option>
+							<option value="1">Show 1</option>
+							<option value="2">Show 2</option>
+						</select>
+					</div>
+				</div>
+				<div class="col-md-6 mb-2">
+					<label class="form-label fw-bold">Position: * </label>
+					<div class="col-md-12 mb-2 d-flex justify-content-start gap-2">
+						<div class="d-flex justify-content-around gap-1 ">
+							<input class="form-check-input" type="checkbox" value="1" id="pre-roll" checked />
+							<label class="form-label " for="pre-roll">Pre-roll</label>
+						</div>
+						<div class="d-flex justify-content-around gap-1">
+							<input class="form-check-input" type="checkbox" value="2" id="mid-roll" />
+							<label class="form-label " for="mid-roll">Mid-roll</label>
+						</div>
+						<div class="d-flex justify-content-around gap-1">
+							<input class="form-check-input" type="checkbox" value="3" id="post-roll" />
+							<label class="form-label " for="post-roll">Post-roll(Podcast Only)</label>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-6 mb-2">
+					<label class="form-label fw-bold">Devices: * </label>
+					<div class="col-md-12 mb-2 d-flex justify-content-start gap-2">
+						<div class="d-flex justify-content-around gap-1 ">
+							<input class="form-check-input" type="checkbox" value="1" id="forMobile" checked />
+							<label class="form-label " for="forMobile">Mobile</label>
+						</div>
+						<div class="d-flex justify-content-around gap-1">
+							<input class="form-check-input" type="checkbox" value="2" id="forDesktop" />
+							<label class="form-label " for="forDesktop">Desktop</label>
+						</div>
+						<div class="d-flex justify-content-around gap-1">
+							<input class="form-check-input" type="checkbox" value="3" id="forAppliances" />
+							<label class="form-label " for="forAppliances">Digital Appliances</label>
+						</div>
+						<div class="d-flex justify-content-around gap-1">
+							<input class="form-check-input" type="checkbox" value="4" id="forSpeakers" />
+							<label class="form-label " for="forSpeakers">Smart Speakers</label>
+						</div>
+					</div>
+				</div>
+			</div>
+
+		</div>
+	</div>
+	<div class="card border-1 mb-2 " id="Creative">
+		<div class=" px-3 py-2 fw-bold text-light">Creative</div>
+		<div class="card-body bg-transparent text-light">
+			<div class="row">
+				<div class="col-md-8 mb-2 ">
+					<span>Accepted formats: MP3, AAC, Ogg, WAV</span><br />
+					<span>Maximum file size: 10MB</span><br />
+					<span>Minimum bitrate: 8Kbps, Maximum bitrate: 320Kbps</span><br />
+					<p>Note that the audio will be transcoded to the publisher's encoding settings</p>
+				</div>
+
+				<div class="col-md-12 mb-2 p-2">
+					<div class=" d-flex flex-column align-items-center justify-content-center p-2" style="border:1px dashed white">
+						<!-- This label acts as the clickable area -->
+						<label for="fileUpload" class="upload-box d-flex flex-column align-items-center justify-content-center" style="cursor: pointer;">
+							<i class="bi bi-cloud-upload fs-1" style="color: #174d69;"></i>
+							<span class="row align-item-center" style="color:grey">Upload audio  file</span>
+							<span class="image-requirements">Supported mp3, acc, ogg, wac</span>
+						</label>
+						<!-- Hidden file input -->
+						<input type="file" id="fileUpload" hidden accept=".mp3, .mp4" />
+						<div id="fileError" class="text-danger d-none" style="font-size: 14px;">
+							Invalid file type. Please select an mp3 or mp4 file.
+						</div>
+						<div id="fileName" class="text-primary d-none" style="font-size: 14px;">
+						</div>
+					</div>
+				</div>
+			</div>
+
+		</div>
+	</div>
+	<div class="d-flex justify-content-end">
+		<button class="btn btn-primary btn-sm" id="btnSave">
+			Save
+		</button>
+	</div>
+</div>
+<script src="~/assets/js/jslogics/monetize.js"></script>

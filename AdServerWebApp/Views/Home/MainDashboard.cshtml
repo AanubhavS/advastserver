@@ -1,0 +1,229 @@
+﻿@{
+	ViewData["Title"] = "MainDashboard";
+	Layout = "~/Views/Shared/_LayoutMain.cshtml";
+}
+<link href="~/assets/css/maindashboard.css" rel="stylesheet" />
+
+<div class="container-fluid overflow-hidden p-4">
+	<div class="d-flex justify-content-between align-items-center mb-4">
+		<h2 class="main_title mb-0">Dashboard</h2>
+		<span class="badge bg-info text-dark fs-6 d-none" id="singlestation"></span>
+		<div class="d-flex align-items-center gap-2 mt-1" id="multiplestations">
+			<label for="StationList" class="form-label fw-semibold mb-0">Station:</label>
+			<select id="StationList" class="form-select form-select-sm border-1 rounded px-3 py-1" style="width: 220px; min-width: 180px;">
+				<option>Loading...</option>
+			</select>
+		</div>
+	</div>
+
+	<!-- Summary Cards -->
+	<div class="row g-4 ">
+		<div class="col-6 col-md-4 col-lg-2 flex-fill">
+			<a href="~/MediaManager/SoundExchangeReport" class="text-decoration-none">
+				<div class="card summary-card" style="background:linear-gradient(120deg, #d84b78, #8e5b9f); cursor:pointer;">
+					<div class="card-body card-body-custom">
+						<h5 class="card-title card-title-custom fontstyle text-white">
+							Sound Exchange<br>Report
+						</h5>
+						<div class="text-end">
+							<img src="~/assets/img/Audio-Wave.png" width="40" height="40" class="summary-img" alt="">
+						</div>
+					</div>
+				</div>
+			</a>
+		</div>
+		<div class="col-6 col-md-4 col-lg-2 flex-fill">
+			<div class="card summary-card" style="background: linear-gradient(120deg, #7e57c2,#5a55ae );">
+				<div class="card-body card-body-custom">
+					<h5 class="card-title card-title-custom fontstyle">Revenue Reports</h5>
+					<div class="text-end">
+						<img src="~/assets/img/Graph-Report.png" width="40" height="40" class="summary-img" alt="">
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="col-6 col-md-4 col-lg-2 flex-fill">
+			<div class="card summary-card" style="background:linear-gradient(120deg,  #00f2fe,#4facfe); ">
+				<div class="card-body card-body-custom">
+					<h5 class="card-title card-title-custom fontstyle">Audience Reports</h5>
+					<div class="text-end">
+						<img src="~/assets/img/Pie-Chart.png" width="40" height="40" class="summary-img" alt="">
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="col-6 col-md-4 col-lg-2 flex-fill">
+			<div class="card summary-card" style="background: linear-gradient(120deg,  #ffd200,#f7971e);">
+				<div class="card-body card-body-custom">
+					<h5 class="card-title card-title-custom fontstyle">Campaign Reports</h5>
+					<div class="text-end">
+						<img src="~/assets/img/Advertising.png" width="40" height="40" class="summary-img" alt="">
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="col-6 col-md-4 col-lg-2 flex-fill">
+			<div class="card summary-card" style="background: linear-gradient(120deg, #3cd3ad, #4cb8c4); ">
+				<div class="card-body card-body-custom">
+					<h5 class="card-title card-title-custom fontstyle">Download Reports</h5>
+					<div class="text-end">
+						<img src="~/assets/img/Installing-Updates.png" width="40" height="40" class="summary-img" alt="">
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- Main Sections -->
+	<div class="mt-5">
+		<div class="row justify-content-between">
+			<!-- Health Status -->
+			<div class="col-12 col-lg-3 mb-2">
+				<h4 class="mb-4" style="font-weight:bold">
+					Health Status
+				</h4>
+				<div class="p-4" style="border-radius:10px; box-shadow: 0px 0px 40px -10px rgba(0, 0, 0, 0.5);">
+					<ul class="list-group list-group-flush">
+						<!-- AUDIO STREAMS -->
+						<li class="list-group-item bg-transparent d-flex justify-content-between align-items-center text-white bottomline">
+							<div>
+								<span class="fontstyle1">
+									<img src="~/assets/img/Audio.png" width="19" height="19" class="me-2">
+									Audio Streams
+								</span>
+							</div>
+							<span class="badge rounded-pill status-badge bg-danger" id="audioStatusBadge">&nbsp;</span>
+						</li>
+						<!-- METADATA -->
+						<li class="list-group-item bg-transparent d-flex justify-content-between align-items-center text-white bottomline mt-3">
+							<div>
+								<span class="fontstyle1">
+									<img src="~/assets/img/Code.png" width="19" height="19" class="me-2">
+									Metadata
+								</span>
+							</div>
+							<span class="badge rounded-pill status-badge bg-danger" id="metadataStatusBadge">&nbsp;</span>
+						</li>
+						<li class="list-group-item bg-transparent d-flex justify-content-between align-items-center text-white bottomline mt-3">
+							<div><span class="fontstyle1"><img src="~/assets/img/Web-Advertising.png" width="19" height="19" class="me-2">Ad Server</span></div>
+							<span class="badge rounded-pill bg-success status-badge">&nbsp;</span>
+						</li>
+						<li class="list-group-item bg-transparent d-flex justify-content-between align-items-center text-white bottomline mt-3">
+							<div><span class="fontstyle1"><img src="~/assets/img/Circled-Play-Button.png" width="19" height="19" class="me-2">Web Player</span></div>
+							<span class="badge rounded-pill bg-success status-badge">&nbsp;</span>
+						</li>
+						<li class="list-group-item bg-transparent d-flex justify-content-between align-items-center text-white bottomline mt-3">
+							<div><span class="fontstyle1"><img src="~/assets/img/iPhone-16-Pro.png" width="19" height="19" class="me-2">App</span></div>
+							<span class="badge rounded-pill bg-success status-badge">&nbsp;</span>
+						</li>
+						<li class="list-group-item bg-transparent d-flex justify-content-between align-items-center text-white bottomline mt-3">
+							<div><span class="fontstyle1"><img src="~/assets/img/No-power.png" width="19" height="19" class="me-2">Blackouts</span></div>
+							<span class="badge rounded-pill bg-danger status-badge">&nbsp;</span>
+						</li>
+						<li class="list-group-item bg-transparent d-flex justify-content-between align-items-center text-white bottomline mt-3">
+							<div><span class="fontstyle1"><img src="~/assets/img/Campaign.png" width="19" height="19" class="me-2">Campaigns</span></div>
+							<span class="badge rounded-pill bg-danger status-badge" id="CampaignsStatus">&nbsp;</span>
+						</li>
+					</ul>
+				</div>
+			</div>
+			<!-- Tools -->
+			<div class="col-12 col-lg-5 cus-wr mb-2">
+				<h4 class=" mb-3" style=" font-weight:bold">Tools</h4>
+				<div class="row">
+					<!-- Stream Management -->
+					<div class="col-12 col-md-4 pt-2 cus-w">
+						<a href="/station/stationmanagement" class="text-decoration-none text-white">
+							<div class="card toolblock h-100" id="StreamManagement">
+								<img src="~/assets/img/iMac-Settings.png" width="51" height="50" class="mx-auto mb-2">
+								<small class="fontstyle">Stream Management</small>
+							</div>
+						</a>
+					</div>
+					<!-- Local Campaign -->
+					<div class="col-12 col-md-4 pt-2 cus-w">
+						<a href="/home/campaignmanagement" class="text-decoration-none text-white">
+							<div class="card toolblock h-100" id="LocalManagement">
+								<img src="~/assets/img/Speaker.png" width="51" height="50" class="mx-auto mb-2">
+								<small class="fontstyle">Local Campaign</small>
+							</div>
+						</a>
+					</div>
+					<div class="col-12 col-md-4 pt-2 cus-w">
+						<div class="card toolblock h-100 disabled-tool">
+							<img src="~/assets/img/Sports.png" width="51" height="50" class="mx-auto mb-2">
+							<small class="fontstyle">Sports Blackouts</small>
+						</div>
+					</div>
+					<div class="col-12 col-md-4 pt-3 cus-w">
+						<div class="card toolblock h-100 disabled-tool">
+							<img src="~/assets/img/podkastpluslogo-01-1.png" width="51" height="50" class="mx-auto mb-2">
+							<small class="fontstyle">Podkast +</small>
+						</div>
+					</div>
+
+					<div class="col-12 col-md-4 pt-3 cus-w">
+						<div class="card toolblock h-100 disabled-tool">
+							<img src="~/assets/img/Address.png" width="51" height="50" class="mx-auto mb-2">
+							<small class="fontstyle">Geo Targeting</small>
+						</div>
+					</div>
+					<div class="col-12 col-md-4 pt-3 cus-w">
+						<div class="card toolblock h-100 disabled-tool">
+							<img src="~/assets/img/App.png" width="51" height="50" class="mx-auto mb-2">
+							<small class="fontstyle">App</small>
+						</div>
+					</div>
+					<div class="col-12 col-md-4 pt-3 cus-w">
+						<div class="card toolblock h-100 disabled-tool">
+							<img src="~/assets/img/Alexa.png" width="51" height="50" class="mx-auto mb-2">
+							<small class="fontstyle">Alexa Skills</small>
+						</div>
+					</div>
+					<div class="col-12 col-md-4 pt-3 cus-w">
+						<div class="card toolblock h-100 disabled-tool">
+							<img src="~/assets/img/AutoPost.png" width="51" height="50" class="mx-auto mb-2">
+							<small class="fontstyle">Auto Post</small>
+						</div>
+					</div>
+					<div class="col-12 col-md-4 pt-3 cus-w">
+						<div class="card toolblock h-100 disabled-tool">
+							<img src="~/assets/img/Widget.png" width="51" height="50" class="mx-auto mb-2">
+							<small class="fontstyle">Web Widget</small>
+						</div>
+					</div>
+				</div>
+			</div>
+			<!-- Live Stats -->
+			<div class="col-12 col-lg-3 mb-2">
+				<div class="row g-3">
+					<h4 style=" font-weight:bold">Live Stats</h4>
+					<div class="card text-white mb-3" style="background:#0c0d11 !important;">
+						<div class="card-header text-center">
+							Active Sessions (Last 12 hours)
+						</div>
+						<ul class="list-group list-group-flush p-2 session-starts-list">
+							<!-- Dynamic list items will be injected here -->
+						</ul>
+					</div>
+					<div class="card text-white mb-3" style="background:#0c0d11 !important;">
+						<div class="card-header text-center">Total Listening Hours (TLH)</div>
+						<ul class="list-group list-group-flush p-2 total-listening-hours-list">
+							<!-- Dynamic list items will be injected here -->
+						</ul>
+					</div>
+					<div class="card text-white mb-3" style="background:#0c0d11 !important;">
+						<div class="card-header text-center">
+							Average Time
+							Spent Listening (minutes)
+						</div>
+						<ul class="list-group list-group-flush p-2 average-time-spent-list">
+							<!-- Dynamic list items will be injected here -->
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<script src="~/assets/js/jslogics/maindashboard.js"></script>

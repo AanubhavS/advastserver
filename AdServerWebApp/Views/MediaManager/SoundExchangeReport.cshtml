@@ -1,0 +1,184 @@
+﻿@{
+    ViewData["Title"] = "Sound Exchange Report";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    /* body {
+        background-color: #0b1220;
+        color: #fff;
+    } */
+
+    .card {
+        /* background-color: #111a2c !important; */
+        /* border: 1px solid #1f2a3d; */
+        border-radius: 1rem;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .form-control {
+        /* background-color: #0b1220; */
+        /* border: 1px solid #2c3a55; */
+        color: #fff;
+    }
+
+        .form-control:focus {
+            /* border-color: #00c48c; */
+            box-shadow: none;
+        }
+
+    .form-label {
+        font-weight: 600;
+        color: #b3b9c5;
+    }
+
+    input[type="date"]::-webkit-calendar-picker-indicator {
+        filter: invert(1);
+        cursor: pointer;
+    }
+
+    .btn {
+        border-radius: 0.5rem;
+        font-weight: 600;
+        transition: all 0.25s ease-in-out;
+        transform: translateY(0);
+    }
+
+        .btn:hover {
+            transform: translateY(-3px);
+        }
+
+    .btn-export {
+        background-color: #7c4dff;
+        color: #fff;
+    }
+
+        .btn-export:hover {
+            background-color: #7c4dff;
+            color: #fff;
+        }
+
+    .btn-generate {
+        background-color: #00c48c;
+        color: #fff;
+    }
+
+        .btn-generate:hover {
+            background-color: #00c48c;
+            color: #fff;
+        }
+
+    .main_title {
+        font-size: 1.6rem;
+        font-weight: 700;
+    }
+
+    .subtitle {
+        color: #b3b9c5;
+        font-size: 1rem;
+        margin-top: -6px;
+        margin-bottom: 1.5rem;
+    }
+
+    #reportSection {
+        margin-top: 20px;
+    }
+
+        #reportSection .card {
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+    table.dataTable thead th {
+        background: #1f2a3d;
+        color: #fff;
+    }
+</style>
+
+<div class="container-fluid p-4">
+    <div class="card p-4">
+        <h2 class="main_title mb-1">Sound Exchange Report</h2>
+        <br />
+        <div class="row mb-3">
+            <div class="col-md-12">
+                <label class="form-label fw-semibold">Search Type:</label>
+                <div class="d-flex align-items-center gap-4">
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="searchType" id="searchByMount" value="mount" checked>
+                        <label class="form-check-label" for="searchByMount">By Mountpoint</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="searchType" id="searchByStation" value="station">
+                        <label class="form-check-label" for="searchByStation">By Station</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dropdown for Mountpoints -->
+        <div class="row mb-3" id="mountDropdownRow">
+            <div class="col-md-6">
+                <label for="MountList" class="form-label">Select Mountpoint</label>
+                <select id="MountList" class="form-select">
+                    <option>Loading...</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Dropdown for Stations -->
+        <div class="row mb-3" id="stationDropdownRow" style="display:none;">
+            <div class="col-md-6">
+                <label for="StationList" class="form-label">Select Station</label>
+                <select id="StationList" class="form-select">
+                    <option>Loading...</option>
+                </select>
+            </div>
+        </div>
+        <div class="row g-4 mb-4">
+            <div class="col-md-6">
+                <label for="StartDate" class="form-label">Start Date</label>
+                <input type="date" id="StartDate" class="form-control w-100" />
+            </div>
+            <div class="col-md-6">
+                <label for="EndDate" class="form-label">End Date</label>
+                <input type="date" id="EndDate" class="form-control w-100" />
+            </div>
+        </div>
+
+        <div class="d-flex flex-wrap gap-3 mt-3">
+            <button id="exportSoundExBtn" class="btn btn-export px-4 py-2">
+                <i class="bi bi-file-earmark-arrow-down me-2"></i> Export To Sound Exchange
+            </button>
+
+            <button id="generateReportBtn" class="btn btn-generate px-4 py-2">
+                <i class="bi bi-file-earmark-text me-2"></i> Generate Report
+            </button>
+        </div>
+    </div>
+    <!-- Report Table Section -->
+    <!-- Table Container -->
+    <div class="card p-4" id="reportSection" style="display:none;">
+        <h3 class="subtitle">Generated Report</h3>
+        <div class="table-responsive">
+            <table id="tblGeneratedReport" class="display table table-bordered" style="width:100%">
+                <thead>
+                    <tr>
+                        <th>Sr. No.</th>
+                        <th>Mount Point</th>
+                        <th>Artist Name</th>
+                        <th>Track Title</th>
+                        <th>Start Time</th>
+                        <th>End Time</th>
+                        <th>Listeners</th>
+                        <th>Duration</th>
+                        <th>TLH</th>
+                        <th>Raw Meta</th>
+                    </tr>
+                </thead>
+                <tbody id="tblGeneratedReportBody"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script src="~/assets/js/jslogics/SoundExchangeReport.js"></script>

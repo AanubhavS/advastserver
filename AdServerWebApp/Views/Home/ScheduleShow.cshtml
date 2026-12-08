@@ -1,0 +1,177 @@
+﻿
+@{
+    ViewData["Title"] = "ScheduleShow";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+	.wide-color {
+		width: 100% !important;
+		height: 40px; 
+		padding: 0; 
+	}
+	/* Updated CSS for better display */
+	.calendar-table {
+		table-layout: fixed;
+		font-size: 14px;
+	}
+
+		.calendar-table th, .calendar-table td {
+			width: 11%;
+			height: 50px; /* Increased height for better content display */
+			padding: 2px;
+		}
+
+			.calendar-table th:first-child, .calendar-table td:first-child {
+				width: 8%;
+				font-weight: bold;
+			}
+
+	.calendar-cell {
+		transition: all 0.2s;
+		position: relative;
+		vertical-align: top;
+	}
+
+		.calendar-cell:hover {
+			background-color: #f8f9fa !important;
+		}
+
+	.scheduled-cell {
+		font-weight: normal;
+		border: 1px solid rgba(0,0,0,0.1) !important;
+		padding: 2px;
+		background-color: yellow !important;
+		color: black !important;
+	}
+
+	.schedule-content {
+		text-align: center;
+		font-size: 12px;
+		line-height: 1.2;
+		word-break: break-word;
+		padding: 2px;
+	}
+
+		.schedule-content strong {
+			font-weight: 600;
+		}
+
+	/* Time input styling */
+	input[type="time"]::-webkit-calendar-picker-indicator {
+		filter: invert(0.5);
+		cursor: pointer;
+	}
+
+
+</style>
+<div class="container mt-4">
+	<div class="mb-4 d-flex align-items-center justify-content-between">
+		<h2 class="main_title mb-2">Schedule Show</h2>
+		<a href="~/home/shows" class="btn btn-secondary">
+			<i class="bi bi-arrow-left me-1"></i> Back
+		</a>
+	</div>
+	<div class="mb-4 d-flex align-items-center justify-content-between">
+			<select class="form-select" aria-label="Notes" id="ddlChannel" width="50%"></select>
+	</div>
+	<div class="col-12 mb-3">
+		<table id="calendarTable" class="table table-bordered calendar-table text-center">
+			<thead>
+				<tr>
+					<th>Time</th>
+					<th>Sun</th>
+					<th>Mon</th>
+					<th>Tue</th>
+					<th>Wed</th>
+					<th>Thu</th>
+					<th>Fri</th>
+					<th>Sat</th>
+					
+				</tr>
+			</thead>
+			<tbody id="calendarBody"></tbody>
+		</table>
+	</div>
+	<div class="col-12 text-end">
+		<button type="button" class="btn btn-primary btn-sm d-none" id="btnCreate">Save</button>
+	</div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="scheduleModal" tabindex="-1" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content bg-dark text-white">
+			<div class="modal-header">
+				<h5 class="modal-title" id="modalTitle">Schedule Show</h5>
+				<button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+			</div>
+			<div class="modal-body">
+				<form id="scheduleForm">
+					<input type="hidden" id="selectedDay">
+					<input type="hidden" id="selectedHour">
+
+					<div class="mb-3">
+						<label for="ddlShows" class="form-label">Shows *</label>
+						<select class="form-select" aria-label="Notes" id="ddlShows"></select>
+					</div>
+
+					<div class="row">
+						<div class="col-md-6 mb-3">
+							<label for="startTime" class="form-label">Start Time *</label>
+							<input type="time" class="form-control" id="startTime" required>
+						</div>
+						<div class="col-md-6 mb-3">
+							<label for="endTime" class="form-label">End Time *</label>
+							<input type="time" class="form-control" id="endTime" required>
+						</div>
+					</div>
+
+					<!-- Color Pickers -->
+					<div class="row align-items-end">
+						<div class="col-md-6 mb-3">
+							<label for="ScheduleColor" class="form-label" style="white-space: nowrap;">Schedule Color</label>
+							<input type="color" class="form-control form-control-color wide-color " id="ScheduleColor" value="#cc6699" title="Choose schedule color">
+						</div>
+					</div>
+				</form>
+			</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-secondary d-none" data-bs-dismiss="modal">Cancel</button>
+				<button type="button" class="btn btn-primary" id="btnUpdate" style="display:none;">Update</button>
+				<button type="button" class="btn btn-danger" id="btnDelete" style="display:none;">Delete</button>
+				<button type="button" class="btn btn-primary" id="btnSave">Schedule</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+
+
+
+<script src="~/assets/js/jslogics/scheduleshow.js"></script>
+@* <script src="~/assets/js/jslogics/ScheduleChannelUser.js"></script> *@
+<style>
+	.td_checkbox {
+		display: flex;
+		align-items: center; /* Align checkbox and text vertically */
+		gap: 8px; /* Space between checkbox and text */
+	}
+
+	input.form-check-input {
+		flex-shrink: 0; /* Prevent checkbox from shrinking */
+		width: 1.25rem; /* Set fixed width for the checkbox */
+		height: 1.25rem; /* Set fixed height for the checkbox */
+	}
+
+	span.text-wrap {
+		white-space: normal; /* Allow text to wrap if it's too long */
+		word-break: break-word; /* Break long words for better fit */
+		font-size: inherit; /* Ensure text size matches the original layout */
+	}
+
+	.date-time-css::-webkit-calendar-picker-indicator {
+		filter: invert(1);
+		cursor: pointer;
+	}
+</style>

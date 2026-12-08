@@ -1,0 +1,410 @@
+﻿<!-- Leaflet CSS -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<style>
+	/* Custom Modal Styles */
+	.custom-modal {
+		display: none;
+		position: fixed;
+		z-index: 10000;
+		left: 0;
+		top: 0;
+		width: 100%;
+		height: 100%;
+		overflow: auto;
+		background-color: rgba(0, 0, 0, 0.8);
+	}
+
+	.custom-modal-content {
+		background-color: #1c1c1c;
+		margin: 5% auto;
+		padding: 20px;
+		border: 1px solid #888;
+		width: 90%;
+		max-width: 800px;
+		color: white;
+		position: relative;
+		border-radius: 8px;
+	}
+
+	.custom-close {
+		color: white;
+		position: absolute;
+		top: 10px;
+		right: 15px;
+		font-size: 24px;
+		cursor: pointer;
+	}
+
+	#restrictMap {
+		height: 500px;
+		width: 100%;
+		border-radius: 8px;
+	}
+
+	#allowedMap {
+		height: 500px;
+		width: 100%;
+		border-radius: 8px;
+	}
+
+</style>
+<style>
+	ul#addressSuggestions,
+	ul#restrictAddressSuggestions {
+		list-style-type: none;
+		max-height: 150px;
+		overflow-y: auto;
+		padding: 0;
+		margin-top: 2px;
+		border-radius: 4px;
+		background-color: var(--theme-alt);
+		color: #fff;
+	}
+
+		ul#addressSuggestions li,
+		ul#restrictAddressSuggestions li {
+			padding: 8px 12px;
+			cursor: pointer;
+			background-color: var(--theme-alt);
+			color: #fff;
+		}
+
+			ul#addressSuggestions li:hover,
+			ul#restrictAddressSuggestions li:hover {
+				background-color: #333;
+			}
+</style>
+
+
+<style>
+	.calendar-table td.active {
+		background-color: yellow !important;
+	}
+
+	/* ───────── Scroll after 10-ish items ───────── */
+	#eventListWrapper {
+		max-height: calc(5 * 2.3rem); /* ≈ 10 rows; tweak as you like   */
+		overflow-y: auto; /* vertical scrollbar appears     */
+	}
+
+	/* ───────── List-item appearance ───────── */
+	#eventList li.list-group-item {
+		background: #fff; /* white card                     */
+		color: #212529; /* dark text                      */
+		border: 1px solid #dee2e6;
+		border-radius: .25rem;
+		font-size: .875rem;
+		padding: .4rem .75rem;
+		margin-bottom: .25rem;
+	}
+	/*
+		.calendar-table td .event-title {
+			font-weight: bold;
+			font-size: 0.9rem;
+			background-color: yellow;
+			color: black;
+		} */
+
+</style>
+<div class="card bg-transparent border-1 p-4">
+	<h4>Spots Management</h4>
+	<div class="card bg-transparent border-1 p-4 mb-2">
+		<div class="fw-bold mb-3">Schedule</div>
+
+		<!-- Start and End Date -->
+		<div class="row mb-3">
+			<div class="col-md-6">
+				<label class="form-label">Start Date</label>
+				<input type="date" id="startDate" class="form-control date-time-css" />
+			</div>
+			<div class="col-md-6">
+				<label class="form-label">End Date</label>
+				<input type="date" id="endDate" class="form-control date-time-css" />
+			</div>
+		</div>
+
+		<!-- Week Navigation -->
+		<div class="d-flex justify-content-between mb-3">
+			<button id="prevWeek" class="btn btn-secondary btn-sm">Previous Week</button>
+			<div><strong id="currentWeekDisplay"></strong></div>
+			<button id="nextWeek" class="btn btn-secondary btn-sm">Next Week</button>
+		</div>
+
+		<!-- Calendar Grid -->
+		<div id="calendar">
+			<table id="calendarTable" class="table table-bordered calendar-table">
+				<thead>
+					<tr>
+						<th>Time</th>
+						<th>Mon</th>
+						<th>Tue</th>
+						<th>Wed</th>
+						<th>Thu</th>
+						<th>Fri</th>
+						<th>Sat</th>
+						<th>Sun</th>
+					</tr>
+				</thead>
+				<tbody id="calendarBody">
+					<!-- Time rows inserted by jQuery -->
+				</tbody>
+			</table>
+		</div>
+
+		<!-- Event List Section -->
+		<!-- Event List Section (Hidden) -->
+		<div class="mt-4 d-none">
+			<div class="fw-bold mb-3">Scheduled Events</div>
+			<div id="eventListWrapper">
+				<ul id="eventList" class="list-group mb-0"></ul>
+			</div>
+		</div>
+
+		<div class="justify-content-center">
+
+			<button id="saveSchedule" class="btn btn-primary btn-sm mt-3" style="width:150px;">Save All Events</button>
+
+		</div>
+	</div>
+
+
+	<!-- Allowed Geographic Locations Card -->
+	<div class="card bg-transparent border-1 mb-2 mt-3 p-4 text-light">
+		<div class="fw-bold text-light mb-3">Allowed Geographic Locations</div>
+		<div class="row">
+			<div class="col-12">
+				<!-- Radio Buttons -->
+				<div class="col-md-12 mb-3 d-flex justify-content-start gap-5">
+					<div class="d-flex justify-content-around gap-3">
+						<input class="form-check-input" type="radio" value="centerPoint" name="address" checked />
+						<label class="form-label mt-1">Center Point</label>
+					</div>
+					<div class="d-flex justify-content-around gap-3">
+						<input class="form-check-input" type="radio" value="zipCode" name="address" />
+						<label class="form-label mt-1">Zip Code</label>
+					</div>
+				</div>
+
+				<!-- Center Point Section -->
+				<div id="forCenterPoint">
+					<div class="col-md-12 mb-3 d-flex gap-2 align-items-end">
+						<!-- Address input -->
+						<div class="flex-grow-1 position-relative">
+							<label class="form-label fw-bold">Central Point Address:</label>
+							<input type="text" class="form-control" id="addressInput" autocomplete="off">
+							<ul id="addressSuggestions" class="list-group position-absolute" style="z-index: 999;"></ul>
+							<input type="hidden" id="centerLat">
+							<input type="hidden" id="centerLng">
+						</div>
+
+						<!-- Distance input -->
+						<div>
+							<label class="form-label fw-bold">Distance from Central Point (miles):</label>
+							<input type="number" class="form-control" id="distanceInput">
+						</div>
+
+						<!-- Preview Map button -->
+						<div>
+							<button class="btn btn-secondary btn-sm mt-4" id="allowedPreviewMapBtn">
+								<i class="bi bi-map"></i> <span>Preview Map</span>
+							</button>
+						</div>
+					</div>
+
+					<!-- Add Button -->
+					<div class="mb-3">
+						<button type="button" class="btn btn-primary btn-sm" id="AddGroupAllowedCenterPoint">
+							<i class="bi bi-plus-lg me-1"></i> Add
+						</button>
+					</div>
+
+					<!-- Center Point Table -->
+					<div>
+						<table id="allowedCenterPoint" class="table table-bordered border-1">
+							<thead>
+								<tr>
+									<th>S.No</th>
+									<th>Address</th>
+									<th>Distance (miles)</th>
+									<th>Action</th>
+								</tr>
+							</thead>
+							<tbody></tbody>
+						</table>
+					</div>
+				</div>
+
+				<!-- Zip Code Section -->
+				<div class="d-none" id="forZipCode">
+					<div class="col-md-12 mb-3 position-relative">
+						<label class="form-label fw-bold">Add Zip Code</label>
+						<input type="number" class="form-control w-75" id="zipCodeInput" autocomplete="off">
+						<ul id="zipCodeSuggestions" class="list-group position-absolute z-3"></ul>
+						<input type="hidden" id="zipLat">
+						<input type="hidden" id="zipLng">
+					</div>
+
+					<!-- Add Button -->
+					<div class="mb-3">
+						<button type="button" class="btn btn-primary btn-sm" id="AddGroupAllowedZipCode">
+							<i class="bi bi-plus-lg me-1"></i> Add
+						</button>
+					</div>
+
+					<!-- Zip Code Table -->
+					<div>
+						<table id="allowedZipCode" class="table table-bordered border-1">
+							<thead>
+								<tr>
+									<th>S.No</th>
+									<th>ZipCode</th>
+									<th>Action</th>
+								</tr>
+							</thead>
+							<tbody></tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+
+	<!-- Restriction Geographic Locations Card -->
+	<div class="card bg-transparent border-1 mb-2 mt-3 p-4 text-light">
+		<div class="fw-bold text-light mb-3">Restriction Geographic Locations</div>
+		<div class="row">
+			<div class="col-12">
+				<!-- Radio Options -->
+				<div class="col-md-12 mb-3 d-flex justify-content-start gap-5">
+					<div class="d-flex justify-content-around gap-3">
+						<input class="form-check-input" type="radio" value="resCenterPoint" name="restrictAddress" checked />
+						<label class="form-label mt-1">Center Point</label>
+					</div>
+					<div class="d-flex justify-content-around gap-3">
+						<input class="form-check-input" type="radio" value="resZipCode" name="restrictAddress" />
+						<label class="form-label mt-1">Zip Code</label>
+					</div>
+				</div>
+
+				<!-- Center Point Section -->
+				<div id="forRestrictCenterPoint">
+					<div class="col-md-12 mb-3 d-flex gap-2 align-items-end">
+						<!-- Address input -->
+						<div class="flex-grow-1 position-relative">
+							<label class="form-label fw-bold">Central Point Address:</label>
+							<input type="text" class="form-control" id="restrictAddressInput" autocomplete="off">
+							<ul id="restrictAddressSuggestions" class="list-group position-absolute" style="z-index: 999;"></ul>
+							<input type="hidden" id="restrictLat">
+							<input type="hidden" id="restrictLng">
+						</div>
+
+						<!-- Distance input -->
+						<div>
+							<label class="form-label fw-bold">Distance from Central Point (miles):</label>
+							<input type="number" class="form-control" id="restrictDistanceInput">
+						</div>
+
+						<!-- Preview Map button -->
+						<div>
+							<button class="btn btn-secondary btn-sm mt-4" id="previewMapBtn">
+								<i class="bi bi-map"></i> <span>Preview Map</span>
+							</button>
+						</div>
+					</div>
+
+					<!-- Add Button -->
+					<div class="mb-3">
+						<button type="button" class="btn btn-primary btn-sm" id="AddGroupRestrictedCenterPoint">
+							<i class="bi bi-plus-lg me-1"></i> Add
+						</button>
+					</div>
+
+					<!-- Center Point Table -->
+					<div>
+						<table id="restrictedCenterPoint" class="table table-bordered border-1">
+							<thead>
+								<tr>
+									<th>S.No</th>
+									<th>Address</th>
+									<th>Distance (miles)</th>
+									<th>Action</th>
+								</tr>
+							</thead>
+							<tbody></tbody>
+						</table>
+					</div>
+				</div>
+
+				<!-- Zip Code Section -->
+				<div class="d-none" id="forRestrictZipCode">
+					<div class="col-md-12 mb-3 position-relative">
+						<label class="form-label fw-bold">Add Zip Code</label>
+						<input type="number" class="form-control w-75" id="restrictZipCodeInput" autocomplete="off">
+						<ul id="restrictZipCodeSuggestions" class="list-group position-absolute z-3"></ul>
+						<input type="hidden" id="restrictZipLat">
+						<input type="hidden" id="restrictZipLng">
+					</div>
+
+					<!-- Add Button -->
+					<div class="mb-3">
+						<button type="button" class="btn btn-primary btn-sm" id="AddGroupRestrictedZipCode">
+							<i class="bi bi-plus-lg me-1"></i> Add
+						</button>
+					</div>
+
+					<!-- Zip Code Table -->
+					<div>
+						<table id="restrictedZipCode" class="table table-bordered border-1">
+							<thead>
+								<tr>
+									<th>S.No</th>
+									<th>ZipCode</th>
+									<th>Action</th>
+								</tr>
+							</thead>
+							<tbody></tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+
+	<div class="card bg-transparent border-1 p-4 mb-2">
+		<div class="fw-bold text-light mb-3">Audio/Video Content</div>
+
+		<div class="border border-secondary border-dashed rounded p-4 text-center mb-3">
+			<p class="mb-1">Drag & drop MP3/MP4 files here or</p>
+			<button class="btn btn-primary btn-sm" id="browseBtn">Browse Files</button>
+			<input type="file" id="mp3Input" accept=".mp3, .mp4, audio/*, video/*" multiple hidden />
+			<div class="mt-2 text-muted small">
+				Max 3 files per spot &nbsp;|&nbsp; Max 10MB per file &nbsp;|&nbsp; MP3/MP4 format only
+			</div>
+		</div>
+
+		<div id="previewContainer"></div>
+	</div>
+	<div class="d-flex justify-content-end gap-2">
+		@* <button id="CancelBtn" class="btn btn-secondary btn-sm">Cancel</button> *@
+		<button class="btn btn-secondary btn-sm d-none">Cancel</button>
+		<button id="saveDetails" class="btn btn-primary btn-sm">Save</button>
+
+	</div>
+	<div id="mapModal" class="custom-modal">
+		<div class="custom-modal-content">
+			<span class="custom-close" id="closeMapModal">&times;</span>
+			<h5>Select Location</h5>
+			<div id="restrictMap" style="display:none;"></div>
+			<div id="allowedMap" style="display:none;"></div>
+		</div>
+	</div>
+
+
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+
+
+

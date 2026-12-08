@@ -1,0 +1,543 @@
+﻿@{
+	ViewData["Title"] = "Add Station";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+	/* General Styles */
+	.loginError {
+		color: #ff4d4d;
+		font-size: 0.8125rem;
+	}
+
+	.fw-bold {
+		font-weight: 600 !important;
+	}
+
+	/* Form Container */
+	.main-content {
+		padding: 1.5rem;
+		background: #1a1a1a;
+		color: #e0e0e0;
+	}
+
+	/* Dashboard Box */
+	.dashboard-box {
+		border-radius: 0.5rem;
+		overflow: hidden;
+		background: #252525;
+		box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+	}
+
+	/* Header */
+	.main-heading {
+		background: #0f0f0f;
+		padding: 1rem;
+	}
+
+		.main-heading h2 {
+			color: #ffffff;
+			font-size: 1.25rem;
+			margin: 0;
+			text-align: center;
+		}
+
+	/* Form Fields */
+	.align-c {
+		display: flex;
+		align-items: center;
+		padding: 0.75rem;
+		border: 1px solid #333;
+		margin-bottom: 1rem;
+		border-radius: 4px;
+	}
+
+		.align-c label {
+			flex: 0 0 180px;
+			font-size: 0.875rem;
+			color: #e0e0e0;
+		}
+
+		.align-c .form-control {
+			height: 38px;
+			border-radius: 4px;
+			border: 1px solid #444;
+			background: #2c2c2c;
+			color: #e0e0e0;
+		}
+
+			.align-c .form-control:focus {
+				border-color: #888;
+				box-shadow: 0 0 0 0.2rem rgba(136, 136, 136, 0.25);
+			}
+
+		.align-c textarea.form-control {
+			height: 100px;
+			resize: vertical;
+		}
+
+	/* .edit-link {
+		flex: 1;
+	} */
+	.ping-id {
+		flex: 1;
+		width: 400px;
+	}
+
+	#AddLink {
+		flex: 1;
+		width: 500px;
+	}
+
+	#StreamUrl {
+		flex: 1;
+		width: 500px;
+	}
+	.form-group-inline {
+		display: flex;
+		align-items: center;
+		gap: 0.25rem; /* Reduce this to control spacing */
+	}
+
+		.form-group-inline label {
+			margin-bottom: 0;
+			font-size: 0.875rem;
+			color: #e0e0e0;
+			flex-shrink: 0;
+			flex: 0 0 75px !important;
+		}
+
+	
+	/* File Upload */
+	.input-group .form-control {
+		background: #2c2c2c;
+	}
+
+	.input-group .input-group-text {
+		background: #444 !important;
+		color: #e0e0e0;
+		border: 1px solid #444;
+		padding: 0.5rem;
+	}
+
+	.file-upload-browse {
+		border-radius: 4px !important;
+	}
+
+	/* Buttons */
+	/* .btn-primary {
+				background-color: #888;
+				border-color: #888;
+				border-radius: 4px;
+				padding: 0.5rem 1rem;
+				font-size: 0.875rem;
+				color: #fff;
+			}
+
+				.btn-primary:hover {
+					background-color: #777;
+					border-color: #777;
+				} */
+
+	.btn-danger {
+		background-color: #dc3545;
+		border-color: #dc3545;
+		border-radius: 4px;
+		padding: 0.5rem 1rem;
+		font-size: 0.875rem;
+		color: #fff;
+		margin-top: 20px;
+		white-space: nowrap;
+	}
+
+	/* Image Preview */
+	.image-preview {
+		max-width: 120px;
+		max-height: 120px;
+		object-fit: contain;
+		margin-left: 1rem;
+	}
+
+	/* Color Pickers */
+	.color-picker-group {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1rem;
+	}
+
+		.color-picker-group .form-group {
+			flex: 1 1 150px;
+		}
+
+		.color-picker-group input[type="color"] {
+			width: 100%;
+			height: 38px;
+			padding: 0.25rem;
+		}
+
+		.color-picker-group .form-group:has(#Stream) {
+			flex: 1 1 250px; /* Increase width for Source Stream input */
+		}
+	/* Input Number */
+	input[type=number]::-webkit-inner-spin-button,
+	input[type=number]::-webkit-outer-spin-button {
+		-webkit-appearance: none;
+		margin: 0;
+	}
+
+	input[type=number] {
+		-moz-appearance: textfield;
+	}
+
+	/* Button Alignment */
+	.submit-section {
+		display: flex;
+		justify-content: flex-end;
+		padding: 1rem 0;
+	}
+	/* Dark form container */
+
+	/* Input and select dark styles */
+	.form-select {
+		background-color: #1e1e1e;
+		color: #e0e0e0 !important;
+		border: 1px solid #444;
+	}
+
+		/* Option styling (supported in modern browsers) */
+		.form-select option {
+			background-color: #1e1e1e;
+			color: #fff;
+		}
+
+	/* Responsive */
+	@@media (max-width: 768px) {
+		.align-c {
+			flex-direction: column;
+			align-items: flex-start;
+		}
+
+			.align-c label {
+				flex: none;
+				margin-bottom: 0.5rem;
+			}
+
+			.align-c .input-group,
+			.align-c .form-control {
+				width: 100%;
+			}
+
+		.submit-section {
+			justify-content: center;
+		}
+	}
+</style>
+
+<div class="container">
+	<div class="mb-4">
+		<div class="d-flex justify-content-between align-items-center mb-4">
+			<h2 class="main_title mb-1">Add Station</h2>
+			<a href="~/station/stationmanagement" class="btn btn-secondary">
+				<i class="bi bi-arrow-left me-1"></i> Back
+			</a>
+		</div>
+	</div>
+	<div class="dashboard-box">
+
+		<div class="box-space p-4">
+			<input type="hidden" id="iseDeleteAddBanner" value="false">
+			<input name="__RequestVerificationToken" type="hidden" value="CfDJ8H0ueq3W_FJHrBemj5_0tCwexnIBKWpCDC93jcP7kXlya1sc-jxmnBQTzbPq_3ZpL6GYENvkkMJl0b7Kd_p_sX-XkoJOUM3vOLa1nun5sl6dXNLy4Op3wDRkqTCPLqKvwWW29hItdvm2sRJAsm3n6Vc">
+
+			<!-- Logo Upload -->
+			<div class="col-12 align-c">
+				<label class="col-form-label fw-bold">Upload Logo</label>
+				<div class="input-group flex-grow-1">
+					<input type="text" class="form-control file-upload-info" style="height:auto" placeholder="Upload Logo" id="AddLogofileName" disabled>
+					<input type="file" accept="image/*" name="img[]" class="file-upload-default" id="AddfileInputLogo" style="display:none;">
+					<span class="input-group-text">
+						<button class="file-upload-browse btn btn-primary" type="button" id="AddLogoUploadButton">Upload</button>
+					</span>
+				</div>
+				<div class="d-flex align-items-start mt-3">
+					<img id="AddLogo" class="image-preview" src="https://trukastapps.augursapps.com/Documents/Users/Images/avatar-default.jpg" alt="Logo Preview" />
+					<button class="btn btn-danger ms-3" type="button" style="visibility:hidden">Remove Player</button>
+				</div>
+
+				<span id="AddLogoError" class="loginError w-100"></span>
+			</div>
+
+			<!-- Banner Upload -->
+			<div class="col-12 align-c">
+				<label class="col-form-label fw-bold">Upload Banner</label>
+				<div class="input-group flex-grow-1">
+					<input type="text" class="form-control file-upload-info" style="height:auto" placeholder="Upload Banner" id="AddBannerfileName" disabled>
+					<input type="file" accept="image/*" name="img[]" class="file-upload-default" id="AddfileInputBanner" style="display:none;">
+					<span class="input-group-text">
+						<button class="file-upload-browse btn btn-primary" type="button" id="AddBannerUploadButton">Upload</button>
+					</span>
+				</div>
+				<div class="d-flex align-items-start mt-3">
+					<img id="AddBanner" class="image-preview" src="https://trukastapps.augursapps.com/Documents/Users/Images/avatar-default.jpg" alt="Banner Preview" />
+					<button class="btn btn-danger ms-3" type="button" style="visibility:hidden">Remove Player</button>
+				</div>
+
+				<span id="AddBannerError" class="loginError w-100"></span>
+			</div>
+
+			<!-- Upload Player Logo -->
+			<div class="col-12 align-c">
+				<label class="col-form-label fw-bold">Upload Player Logo</label>
+				<div class="input-group flex-grow-1">
+					<input type="text" class="form-control file-upload-info" style="height:auto" placeholder="Upload Player Logo" id="EditPlayerfileName" disabled>
+					<input type="file" name="img[]" class="file-upload-default" id="EditfileInputPlayer" style="display:none;">
+					<span class="input-group-text">
+						<button class="file-upload-browse btn btn-primary" style="height:auto" type="button" id="EditPlayerUploadButton">Upload</button>
+					</span>
+				</div>
+
+				<!-- Match Ad Banner layout: preview and optional remove button -->
+				<div class="d-flex align-items-start mt-3">
+					<img id="EditPlayer" class="image-preview" src="https://trukastapps.augursapps.com/Documents/Users/Images/avatar-default.jpg" alt="Player Logo Preview" />
+					<button class="btn btn-danger ms-3" type="button" style="visibility:hidden">Remove Player</button>
+				</div>
+
+				<span id="EditPlayerError" class="loginError w-100"></span>
+			</div>
+
+			<!-- Upload Ad Banner -->
+			<div class="col-12 align-c">
+				<label class="col-form-label fw-bold">Upload Ad Banner</label>
+				<div class="input-group flex-grow-1">
+					<input type="text" class="form-control file-upload-info" style="height:auto" placeholder="Upload Ad Banner" id="EditRightBannerfileName" disabled>
+					<input type="file" name="img[]" class="file-upload-default" id="EditfileInputRightBanner" style="display:none;">
+					<span class="input-group-text">
+						<button class="file-upload-browse btn btn-primary" type="button" id="EditRightBannerUploadButton">Upload</button>
+					</span>
+				</div>
+
+				<div class="d-flex align-items-start mt-3">
+					<img id="EditRightBanner" class="image-preview" src="https://trukastapps.augursapps.com/Documents/Users/Images/avatar-default.jpg" alt="Ad Banner Preview">
+					<button class="btn btn-danger ms-3" type="button" id="RemoveBanner">Remove Banner</button>
+				</div>
+
+				<span id="EditRightBannerError" class="loginError w-100"></span>
+			</div>
+
+			<!-- Channel Name and Zip Code -->
+			<div class="col-12 align-c">
+				<label class="col-form-label fw-bold">Channel Name<span class="text-danger">*</span></label>
+				<input class="form-control flex-grow-1" type="text" placeholder="Channel Name" id="AddChannelName" name="AddChannelName" value="">
+				<label class="col-form-label fw-bold" style="margin-left: 1rem">Zip Code</label>
+				<input class="form-control" style="width: 150px;" type="text" placeholder="Zip Code" id="ZipCode" name="ZipCode" value="">
+			</div>
+			<!-- Ad Link and Stream Id -->
+			<div class="col-12 align-c">
+				<label class="col-form-label fw-bold">Ad Link</label>
+				<input type="text" class="form-control flex-grow-1" placeholder="Ad Link" id="AdLink">
+				<label class="col-form-label fw-bold" style="margin-left: 1rem">Stream Id</label>
+				<input type="number" class="form-control" style="width: 150px;" placeholder="Stream Id" id="StreamId" min="0" oninput="validateStreamId(this)">
+			</div>
+			<!-- Group Select -->
+		@* 	<div class="col-12 align-c mt-3">
+				<label class="col-form-label fw-bold">Channel Group</label>
+				<select class="form-select flex-grow-1" id="ChannelGroup" name="ChannelGroup">
+				</select>
+				<label class="col-form-label fw-bold">Node Ping Id</label>
+				<input class="form-control ping-id" type="text" id="PingId" name="PingId" placeholder="Node Ping Id">
+				<span id="PhoneError" class="loginError w-100"></span>
+			</div> *@
+			<div class="col-12 align-c">
+				<label class="col-form-label fw-bold">Channel Group</label>
+				<select class="form-select flex-grow-1" id="ChannelGroup" name="ChannelGroup">
+				</select>
+				<label class="col-form-label fw-bold" style="margin-left: 1rem">Node Ping Id</label>
+				<input type="text" class="form-control  ping-id" style="width: 150px;" placeholder="Node Ping Id" id="PingId" min="0" >
+				@* <span id="PhoneError" class="loginError w-100"></span> *@
+			</div>
+
+
+			<!-- Description -->
+			<div class="col-12 align-c">
+				<label class="col-form-label fw-bold">Description</label>
+				<textarea class="form-control flex-grow-1" id="AddDescription" placeholder="Add Channel Description" name="AddDescription" rows="4"></textarea>
+				<span id="EmailError" class="loginError w-100"></span>
+			</div>
+
+
+			<!-- Social Media URLs -->
+			<div class="col-12 align-c">
+				<label class="col-form-label fw-bold">YouTube URL</label>
+				<input class="form-control flex-grow-1" type="text" placeholder="Add YouTube URL" id="AddYLink" name="AddYLink" value="">
+			</div>
+
+			<div class="col-12 align-c">
+				<label class="col-form-label fw-bold">Instagram URL</label>
+				<input class="form-control flex-grow-1" type="text" placeholder="Add Instagram URL" id="AddILink" name="AddILink" value="">
+			</div>
+
+			<div class="col-12 align-c">
+				<label class="col-form-label fw-bold">Snapchat URL</label>
+				<input class="form-control flex-grow-1" type="text" placeholder="Add Snapchat URL" id="AddSLink" name="AddSLink" value="">
+			</div>
+
+			<div class="col-12 align-c">
+				<label class="col-form-label fw-bold">Twitter URL</label>
+				<input class="form-control flex-grow-1" type="text" placeholder="Add Twitter URL" id="AddTLink" name="AddTLink" value="">
+			</div>
+
+			<div class="col-12 align-c">
+				<label class="col-form-label fw-bold">Facebook URL</label>
+				<input class="form-control flex-grow-1" type="text" placeholder="Add Facebook URL" id="AddFLink" name="AddFLink" value="">
+			</div>
+
+			<div class="col-12 align-c">
+				<label class="col-form-label fw-bold">TikTok URL</label>
+				<input class="form-control flex-grow-1" type="text" placeholder="Add TikTok URL" id="TikTokLink" name="TikTokLink" value="">
+			</div>
+			<div class="col-12 align-c">
+				<label class="col-form-label fw-bold">Rss Feed</label>
+				<input class="form-control flex-grow-1" type="text" placeholder="Rss Feed" id="RssLink" name="RssLink" value="">
+			</div>
+		
+			<div class="col-12 mt-4 mb-3">
+				<h5 class="fw-bold">Stream Server Setting</h5>
+				<div class="color-picker-group">
+					<div class="form-group">
+						<label for="TopBarColor" class="col-form-label fw-bold">Source Stream:</label>
+					@* 	<input class="form-control" type="text" placeholder="Source Stream" id="Stream" name="Stream" value=""> *@
+						<select class="form-control" id="Stream">
+						
+					</select>
+					</div>
+					<div class="form-group">
+						<label for="MountPoint" class="col-form-label fw-bold">Mount Point:</label>
+						<input type="text" name="MountPoint" id="MountPoint" placeholder="Mount Point" class="form-control">
+					</div>
+					<div class="form-group">
+						<label for="Port" class="col-form-label fw-bold">Port:</label>
+						<input type="number" oninput="validateStreamId(this)" name="Port" id="Port" placeholder="Port" class="form-control" inputmode="numeric" pattern="[1-9][0-9]*">
+					</div>
+					<div class="form-group">
+						<label for="SSLPort" class="col-form-label fw-bold">SSL Port:</label>
+						<input type="number" oninput="validateStreamId(this)" name="SSLPort" id="SSLPort" placeholder="SSL Port" class="form-control" inputmode="numeric" pattern="[1-9][0-9]*">
+					</div>
+					<div class="form-group">
+						<label for="Password" class="col-form-label fw-bold">Password:</label>
+						<input type="text" name="Password" id="Password" placeholder="Password" class="form-control">
+					</div>
+					<div class="form-group">
+						<label for="Cid" class="col-form-label fw-bold">CId:</label>
+						<input type="number" oninput="validateStreamId(this)" name="Cid" id="Cid" placeholder="CId" class="form-control" inputmode="numeric" pattern="[1-9][0-9]*">
+					</div>
+					<div class="form-group">
+						<label for="AddLink" class="col-form-label fw-bold">Listener Url<span class="text-danger">*</span></label>
+						<input type="text" class="form-control" id="AddLink" name="AddLink" placeholder="Listener Url">
+					</div>
+					<div class="form-group">
+						<label for="StreamUrl" class="col-form-label fw-bold">Stream URL</label>
+						<input type="text" class="form-control" id="StreamUrl" name="StreamUrl" placeholder="Enter stream URL">
+					</div>
+					<!-- Button aligned with label -->
+					<div class="form-group">
+						<label class="col-form-label fw-bold d-block">Occupied Ports:</label>
+						<button type="button" id="showPortsBtn" class="btn btn-primary">
+							Show Occupied Ports
+						</button>
+					</div>
+				</div>
+			</div>
+
+			<!-- Player Color Settings -->
+			<div class="col-12 mt-4 mb-3">
+				<h5 class="fw-bold">Player Color Setting</h5>
+				<div class="color-picker-group">
+					<div class="form-group">
+						<label for="TopBarColor" class="col-form-label fw-bold">Top Bar Color:</label>
+						<input type="color" name="TopBarColor" id="TopBarColor" value="#310525" class="form-control">
+					</div>
+					<div class="form-group">
+						<label for="FooterColor" class="col-form-label fw-bold">Footer Color:</label>
+						<input type="color" name="FooterColor" id="FooterColor" value="#27001D" class="form-control">
+					</div>
+					<div class="form-group">
+						<label for="BodyColor1" class="col-form-label fw-bold">Body Color 1:</label>
+						<input type="color" name="BodyColor1" id="BodyColor1" value="#E20190" class="form-control">
+					</div>
+					<div class="form-group">
+						<label for="BodyColor2" class="col-form-label fw-bold">Body Color 2:</label>
+						<input type="color" name="BodyColor2" id="BodyColor2" value="#0093DA" class="form-control">
+					</div>
+					<div class="form-group">
+						<label for="ArtistBG" class="col-form-label fw-bold">Artist Color:</label>
+						<input type="color" name="ArtistBG" id="ArtistBG" value="#000000" class="form-control">
+					</div>
+					<div class="form-group">
+						<label for="AdBG" class="col-form-label fw-bold">Ad Color:</label>
+						<input type="color" name="AdBG" id="AdBG" value="#000000" class="form-control">
+					</div>
+					<div class="form-group">
+						<label for="ListColor" class="col-form-label fw-bold">Song List Color:</label>
+						<input type="color" name="ListColor" id="ListColor" value="#414da1" class="form-control">
+					</div>
+					<div class="form-group">
+						<label for="AlbumFontColor" class="col-form-label fw-bold">Album Font Color:</label>
+						<input type="color" name="AlbumFontColor" id="AlbumFontColor" value="#FFFFFF" class="form-control">
+					</div>
+					<div class="form-group">
+						<label for="ArtistFontColor" class="col-form-label fw-bold">Artist Font Color:</label>
+						<input type="color" name="ArtistFontColor" id="ArtistFontColor" value="#FFFFFF" class="form-control">
+					</div>
+					<div class="form-group">
+						<label for="ListHeadingColor" class="col-form-label fw-bold">Song List Heading Font:</label>
+						<input type="color" name="ListHeadingColor" id="ListHeadingColor" value="#FFFFFF" class="form-control">
+					</div>
+					<div class="form-group">
+						<label for="TopBarIconColor" class="col-form-label fw-bold">TopBar Icon Color:</label>
+						<input type="color" name="TopBarIconColor" id="TopBarIconColor" value="#FFFFFF" class="form-control">
+					</div>
+					<div class="form-group">
+						<label for="PlayerBackColor" class="col-form-label fw-bold">Player Background Color:</label>
+						<input type="color" name="PlayerBackColor" id="PlayerBackColor" value="#191b22" class="form-control">
+					</div>
+					<div class="form-group">
+						<label for="PlayerAlbumColor" class="col-form-label fw-bold">Player Album Color:</label>
+						<input type="color" name="PlayerAlbumColor" id="PlayerAlbumColor" value="#3BAEFA" class="form-control">
+					</div>
+					<div class="form-group">
+						<label for="PlayerArtistColor" class="col-form-label fw-bold">Player Artist Color:</label>
+						<input type="color" name="PlayerArtistColor" id="PlayerArtistColor" value="#FFFFFF" class="form-control">
+					</div>
+				</div>
+			</div>
+
+			<!-- Submit Button -->
+
+		</div>
+
+	</div>
+	<div class="col-12 mt-4">
+		<button class="btn btn-primary" type="button" id="btnAddChannel">Add Station</button>
+	</div>
+	<!-- Bootstrap Modal -->
+	<div class="modal fade" id="portsModal" tabindex="-1" aria-labelledby="portsModalLabel" aria-hidden="true">
+		<div class="modal-dialog modal-dialog-centered">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h5 class="modal-title fw-bold" id="portsModalLabel">Occupied Ports</h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+				</div>
+				<div class="modal-body">
+					<div id="portsList" class="fw-bold"></div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<script>
+	function validateStreamId(input) {
+		if (input.value < 0) {
+			input.value = 0; // Reset to 0 if a negative number is entered
+		}
+	}
+</script>
+<script src="~/assets/js/jslogics/AddStation.js"></script>

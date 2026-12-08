@@ -1,0 +1,108 @@
+﻿@{
+    ViewData["Title"] = "MediaManager";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+
+</style>
+<div class="container">
+    <div class="mb-4">
+        <div class="row">
+            <div class="col-6">
+                <h2 class="main_title mb-1">Media Management</h2>
+            </div>
+            <div class="col-6 d-flex justify-content-end gap-2">
+                <div class="d-none">
+                    <button type="button" class="btn btn-secondary btn-sm" id="DeleteFile">
+                        <i class="bi bi-trash-lg"></i> Delete
+                    </button>
+
+                </div>
+                <div>
+                    <button class="btn btn-primary btn-sm" id="AddFiles">
+                        <i class="bi bi-plus-lg me-1"></i> Add Files
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Start: Users List datatable -->
+
+    <div class=" card p-4">
+        <table class="table table-bordered mediaFilesTable ">
+            <thead>
+                <tr>
+                    <th><input type="checkbox" id="selectAllFiles"></th>
+                    <th>Name and URL</th>
+                    <th>Size(Mb)</th>
+                    <th>Type</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="mediaFilesTableBody">
+                <!-- Example Rows -->
+                <tr>
+                    <td><input type="checkbox" class="file-checkbox"></td>
+                    <td>CB_5-3-25_Special_Podcast_Onlyaycva.mp3</td>
+                    <td>40.21MB</td>
+                    <td><span class="badge bg-light text-dark">Public</span></td>
+                    <td>
+                        <button type="button" class="btn btn-sm btn-outline-danger">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+                <tr>
+                    <td><input type="checkbox" class="file-checkbox"></td>
+                    <td>CB_5_Entire_Show_5-3-25%9q8xu.mp3</td>
+                    <td>73.03MB</td>
+                    <td><span class="badge bg-light text-dark">Public</span></td>
+                    <td>
+                        <button type="button" class="btn btn-sm btn-outline-danger">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+                <!-- Add more rows dynamically if needed -->
+            </tbody>
+        </table>
+
+    </div>
+
+    <!-- End: Users List datatable-->
+</div>
+<div class="modal fade model_sm" id="AddAudioFileModel" tabindex="-1" aria-labelledby="AddAudioFileModelLabel"
+     aria-hidden="true" data-bs-backdrop="static">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5">Upload Files</h1>
+                <button type="button" class="btn-close"></button>
+            </div>
+            <div class="modal-body d-flex flex-column align-items-center justify-content-center">
+                <!-- This label acts as the clickable area -->
+                <label for="fileUpload" class="upload-box d-flex flex-column align-items-center justify-content-center" style="cursor: pointer;">
+                    <i class="bi bi-cloud-upload fs-1" style="color: #174d69;"></i>
+                    <span class="row align-item-center" style="color:grey">Upload audio or video file</span>
+                    <span class="image-requirements">Supported mp3, mp4</span>
+                </label>
+                <!-- Hidden file input -->
+                <input type="file" id="fileUpload" hidden accept=".mp3, .mp4" />
+                <div id="fileError" class="text-danger d-none" style="font-size: 14px;">
+                    Invalid file type. Please select an mp3 or mp4 file.
+                </div>
+                <div id="fileName" class="text-primary d-none" style="font-size: 14px;">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary btn-sm btn-cancel">Cancel</button>
+                <button type="button" class="btn btn-primary btn-sm" id="uploadBtn">Upload</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="~/assets/js/jslogics/mediamanager.js"></script>

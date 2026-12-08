@@ -1,0 +1,309 @@
+﻿@{
+	ViewData["Title"] = "AddCampaignSettings";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+	.calendar-table {
+		background-color: #1e1f22;
+		display: none;
+		color: #fff;
+		font-size: 12px;
+	}
+
+		.calendar-table th, .calendar-table td {
+			border: 1px solid #444;
+			text-align: center;
+			height: 30px;
+			cursor: pointer;
+			padding: 4px;
+		}
+
+		.calendar-table th {
+			background-color: #2e2f33;
+		}
+
+		.calendar-table td.active {
+			background-color: #3a3f47;
+		}
+
+	.event-title {
+		font-size: 0.75rem;
+		background-color: #1e1f22;
+		color: white;
+		padding: 2px 2px;
+		border-radius: 4px;
+		text-align: center;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	#calendarTable td.active {
+		background-color: #1e1f22;
+	}
+
+	input[type="date"] {
+		background-color: #1e1f22;
+		border: 1px solid #555;
+		color: #fff;
+	}
+
+	#eventList li {
+		font-size: 13px;
+		background: #1e1f22;
+		color: white;
+		padding: 4px 4px;
+	}
+
+	.date-time-css::-webkit-calendar-picker-indicator {
+		filter: invert(1);
+		cursor: pointer;
+	}
+
+	.btn-check:checked + .btn, .btn.show {
+		background-color: var(--bs-primary) !important;
+	}
+
+	.general, .client, .spots, .additional {
+		cursor: pointer;
+	}
+
+	.image-preview {
+		border: 1px dashed #ccc;
+		border-radius: 8px;
+		width: 100px;
+		height: 50px;
+		margin: 0 auto;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		overflow: hidden;
+	}
+
+	.choices[data-type*='select-multiple'] .choices__inner {
+		display: flex;
+		flex-direction: column;
+		background-color: transparent !important;
+		border: 1px solid #888; /* Optional border */
+		padding: 6px;
+		box-shadow: none;
+	}
+
+	.choices__list--multiple .choices__item {
+		display: none !important;
+	}
+
+
+	.choices__input {
+		background-color: transparent !important;
+		color: #fff;
+		border: none;
+		box-shadow: none;
+		outline: none;
+		font-size: 0.95rem;
+		padding: 6px 8px;
+		min-width: 120px;
+	}
+
+		.choices__input::placeholder {
+			color: #aaa;
+		}
+
+	.choices[data-type*='select-multiple'] .choices__list--multiple {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 5px;
+		background-color: transparent !important;
+		padding: 0;
+		margin: 0;
+	}
+	.selected-tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+		margin-top: 10px;
+	}
+
+	.selected-tag {
+		background-color: #0ea5e9;
+		color: #fff;
+		padding: 6px 12px;
+		border-radius: 20px;
+		font-size: 0.85rem;
+		display: flex;
+		align-items: center;
+	}
+
+		/* === REMOVE BUTTON IN TAG === */
+		.selected-tag .remove-tag {
+			margin-left: 10px;
+			cursor: pointer;
+			font-weight: bold;
+			color: #fff;
+		}
+</style>
+<div class=" container  p-4">
+	<div class="d-flex justify-content-between align-items-center">
+		<h2 class="main_title">Campaign Settings</h2>
+
+		<a href="/home/CampaignManagement" id="backBtn" class="btn btn-secondary">
+			<i class="bi bi-arrow-left me-1"></i> Back
+		</a>
+
+	</div>
+	<div class="d-flex justify-content-start gap-4 text-secondary fs-6 mt-3">
+		<div class=" general ">General</div>
+		<div class="client">Client Contact Information</div>
+		<div class=" spots">Spots</div>
+		<div class=" additional">Additional Options</div>
+	</div>
+	<input type="hidden" id="campaignId" />
+	<input type="hidden" id="clientId" />
+	<input type="hidden" id="optionId" />
+	<input type="hidden" id="spotId" />
+
+	<!-- Section 0: General Setting -->
+	<div class="card bg-transparent border-1 mb-2 mt-3" id="generalSettings">
+		<div class="px-3 py-2 fw-bold text-light">General Settings</div>
+		<div class="card-body bg-transparent text-light">
+			<div class="row">
+				<div class="col-md-6 mb-3">
+					<label class="form-label fw-bold">Campaign Name:</label>
+					<input type="text" id="campaignName" class="form-control" placeholder="Enter campaign name">
+				</div>
+
+				<div class="col-md-6 mb-3">
+					<label class="form-label fw-bold">Cost:</label>
+					<div class="input-group w-75">
+						<div class="btn-group me-2" role="group">
+							<input type="radio" class="btn-check" name="costType" id="cpm" checked>
+							<label class="btn btn-outline-primary btn-sm" for="cpm">CPM</label>
+
+							<input type="radio" class="btn-check" name="costType" id="cpc">
+							<label class="btn btn-outline-primary btn-sm" for="cpc" style="z-index:unset">CPC</label>
+						</div>
+						<span class="input-group-text">$</span>
+						<input type="number" id="costValue" class="form-control" placeholder="0.00">
+					</div>
+				</div>
+
+				<div class="col-md-6 mb-3">
+					<label class="form-label fw-bold">Campaign Start Date:</label>
+					<input type="date" id="startDate" class="form-control date-time-css">
+				</div>
+
+				<div class="col-md-6 mb-3">
+					<label class="form-label fw-bold">Campaign End Date:</label>
+					<div class="d-flex align-items-center gap-3">
+						<input type="date" id="endDate" class="form-control date-time-css w-50">
+						<div class="form-check m-0">
+							<input class="form-check-input" type="checkbox" id="noExpiration">
+							<label class="form-check-label" for="noExpiration">No Expiration</label>
+						</div>
+					</div>
+				</div>
+
+				<div class="col-md-4 mb-3">
+					<label class="form-label fw-bold">Maximum Impressions:</label>
+					<input type="number" id="maxImpressions" class="form-control" placeholder="Enter max impressions">
+				</div>
+
+				<div class="col-md-4 mb-3">
+					<label class="form-label fw-bold">Station:</label>
+					<select class="form-select" id="StationList">
+						<!-- Options will be added dynamically -->
+					</select>
+				</div>
+
+				<div class="col-md-4 mb-3 d-flex" style="align-items: center; margin-top: 1rem ! important;">
+					<div class="form-check m-0 me-3">
+						<input class="form-check-input" type="checkbox" id="preRoll">
+						<label class="form-check-label fw-bold" for="preRoll">Pre-Roll</label>
+					</div>
+					<div class="form-check m-0">
+						<input class="form-check-input" type="checkbox" id="midRoll">
+						<label class="form-check-label fw-bold" for="midRoll">Mid-Roll</label>
+					</div>
+				</div>
+
+			</div>
+
+			<div class="d-flex justify-content-end gap-2">
+				<button class="btn btn-secondary btn-sm d-none">Cancel</button>
+				<button class="btn btn-primary btn-sm">Save</button>
+			</div>
+		</div>
+	</div>
+
+	<!-- Section 1: Client Contact Information -->
+	<div class="card bg-transparent border-1 mb-2 mt-3 d-none" id="clientInformation">
+		<div class="px-3 py-2 fw-bold text-light">Client Contact Information</div>
+		<div class="card-body bg-transparent text-light">
+			<div class="row">
+				<div class="col-md-6 mb-3">
+					<label class="form-label fw-bold">Client Name:</label>
+					<input type="text" class="form-control" id="clientName">
+				</div>
+				<div class="col-md-6 mb-3">
+					<label class="form-label fw-bold">Primary Contact Name:</label>
+					<input type="text" class="form-control" id="primaryContactName">
+				</div>
+				<div class="col-md-6 mb-3">
+					<label class="form-label fw-bold">Client Email Address:</label>
+					<input type="email" class="form-control" id="clientEmailAddress">
+				</div>
+				<div class="col-md-6 mb-3">
+					<label class="form-label fw-bold">Client Phone Number:</label>
+					<input type="number" class="form-control" id="clientPhoneNumber">
+				</div>
+				<div class="col-md-6 mb-3">
+					<label class="form-label fw-bold">Client Mailing Address:</label>
+					<input type="text" class="form-control" id="clientMailingAddress">
+				</div>
+			</div>
+			<div class="d-flex justify-content-end gap-2">
+				@* <button class="btn btn-secondary btn-sm">Cancel</button> *@
+				<button class="btn btn-secondary btn-sm d-none">Cancel</button>
+				<button class="btn btn-primary btn-sm">Save</button>
+			</div>
+		</div>
+	</div>
+
+
+	<!-- Section 2: Allowed Geographic Locations -->
+	<div class="d-none mt-3" id="spots">
+		@Html.Partial("_Spots")
+	</div>
+	<!-- Section 3: Additional Options -->
+	<div class="card bg-transparent border-1 mb-2 mt-3 d-none" id="additionalOptions">
+		<div class="px-3 py-2 fw-bold text-light">Additional Options</div>
+		<div class="card-body bg-transparent text-light">
+			<div class="row">
+				<div class="col-md-6 mb-3">
+					<label class="form-label fw-bold">Destination Url:</label>
+					<input type="text" class="form-control" id="destinationUrl">
+				</div>
+				<div class="col-md-6 mb-3">
+					<div>
+						<label class="form-label fw-bold">Active:</label>
+					</div>
+
+					<div class="btn-group me-2" role="group">
+						<input type="radio" class="btn-check" name="activeType" id="activeenable" checked>
+						<label class="btn btn-outline-primary btn-sm" for="activeenable">Enabled</label>
+						<input type="radio" class="btn-check" name="activeType" id="activedisable">
+						<label class="btn btn-outline-primary btn-sm" for="activedisable">Disabled</label>
+					</div>
+				</div>
+			</div>
+			<div class="d-flex justify-content-end gap-2">
+				@* <button class="btn btn-secondary btn-sm">Cancel</button> *@
+				<button class="btn btn-secondary btn-sm d-none">Cancel</button>
+				<button class="btn btn-primary btn-sm">Save</button>
+			</div>
+		</div>
+	</div>
+
+</div>
+<script src="~/assets/js/jslogics/addcampaignsettings.js"></script>
+<script src="~/assets/js/jslogics/_spots.js"></script>

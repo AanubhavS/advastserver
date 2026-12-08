@@ -1,0 +1,251 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="~/assets/img/logo-lg-white.png" class="titleimage">
+    <title>TruCast : @ViewData["Title"]</title>
+    <link href="~/assets/css/sweetalert2.min.css" rel="stylesheet" />
+    <link href="~/assets/css/bootstrap.css" rel="stylesheet">
+    <link href="~/assets/css/datatables.min.css" rel="stylesheet">
+    <link href="~/assets/css/bootstrap-icons.css" rel="stylesheet">
+    <link href="~/assets/css/comboTreeStyle.css" rel="stylesheet">
+    <link href="~/assets/css/choices.css" rel="stylesheet">
+    <!-- Tempus Dominus CSS -->
+
+    <link rel="stylesheet" href="~/assets/css/style.css" />
+    <link href="https://cdn.jsdelivr.net/npm/fullcalendar@3.2.0/dist/fullcalendar.min.css" rel="stylesheet" />
+    <script src="~/assets/js/jquery.js"></script>
+    <!-- Moment.js (required by FullCalendar) -->
+    <script src="https://cdn.jsdelivr.net/npm/moment@2.29.1/moment.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        select.form-select.form-select-sm option {
+            background-color: #303239 !important;
+        }
+
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 9999; /* High z-index to cover other elements */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .spinner {
+            border: 8px solid rgba(255, 255, 255, 0.3);
+            border-top: 8px solid #fff;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+        }
+
+        @@keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .submenu {
+            visibility: hidden;
+            opacity: 0;
+            position: absolute;
+            background-color: #303239;
+            list-style-type: none;
+            padding: 0;
+            margin: 12px 0 0 0;
+            z-index: 1000;
+            transition: opacity 0.3s ease, visibility 0s 0.3s;
+        }
+
+            .nav-item:hover .submenu,
+            .submenu:hover {
+                visibility: visible;
+                opacity: 1;
+                transition: opacity 0.3s ease, visibility 0s 0s;
+            }
+
+            .submenu li a {
+                display: block;
+                padding: 10px 20px;
+                text-decoration: none;
+                color: #fff;
+                transition: background-color 0.3s ease;
+            }
+
+                .submenu li a:hover {
+                    color: var(--bs-primary);
+                }
+
+        .nav-item {
+            cursor: pointer !important;
+        }
+
+        .ct-multiples-filter {
+            color: white;
+        }
+        /* for placeholder css start */
+        /* For input, textarea, and select placeholders */
+        input::placeholder,
+        textarea::placeholder {
+            color: #b4b4b4 !important;
+            opacity: 1;
+        }
+
+        /* For select elements with a placeholder option */
+        select option:first-child {
+            color: #b4b4b4;
+        }
+
+        /* Additional webkit and firefox specific styles */
+        input::-webkit-input-placeholder,
+        textarea::-webkit-input-placeholder {
+            color: #b4b4b4 !important;
+        }
+
+        input::-moz-placeholder,
+        textarea::-moz-placeholder {
+            color: #b4b4b4 !important;
+        }
+
+        input:-ms-input-placeholder,
+        textarea:-ms-input-placeholder {
+            color: #b4b4b4 !important;
+        }
+        /* for placeholder css end */
+    </style>
+</head>
+
+<body data-bs-theme='dark'>
+    <!-- Loader -->
+    <div id="loader" class="loader" style="display:none;">
+        <div class="spinner"></div>
+    </div>
+    <main class="main-wrapper">
+        <!-- Start: Top header -->
+        <nav class="navbar navbar-expand-lg">
+            <div class="container">
+                <a class="" id="jump-to-dashboard">
+                    <img src="~/assets/img/logo-lg-white.png" height="70" width="100" alt="" class="logoimage">
+                </a>
+
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-lg-5 ms-lg-auto">
+                        <li class="nav-item ShowForAdmin d-none">
+                            <a class="nav-link" href="/home/maindashboard">Main Dashboard</a>
+                        </li>
+                        <li class="nav-item d-none ShowForAdmin">
+                            <a class="nav-link">User Management</a>
+                            <ul class="submenu">
+                                <li class=""><a href="/home/usermanagement">User Settings</a></li>
+                                <li class=""><a href="/home/mobileuser">Mobile User</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item d-none ShowForAdmin">
+                            <a class="nav-link">Management</a>
+                            <ul class="submenu">
+                                <li class="ShowForAdminOnly d-none "><a href="/home/groupmanagement">Manage Group</a></li>
+                                <li class="ShowForAdmin d-none "><a href="/home/campaignmanagement">Manage Campaigns</a></li>
+                                <li class="ShowForAdminOnly d-none"><a href="/home/shows">Shows</a></li>
+                                <li class="ShowForAdminOnly d-none"><a href="/station/stationmanagement">Manage Stations</a></li>
+                                <li class="ShowForAdminOnly d-none"><a href="/home/levelmanagement">Manage Levels</a></li>
+                                <li class="ShowForAdminOnly d-none"><a href="/home/streamserver">Stream Server </a></li>
+                                <li class="ShowForAdminOnly d-none"><a href="/MediaManager/mediamanager">Media Manager </a></li>
+                                <li class="ShowForAdminOnly d-none"><a href="/MediaManager/MonetizeSettings">Monetize</a></li>
+                                <li class="ShowForAdminOnly d-none"><a href="/MediaManager/MonetizeReport">Monetize Report</a></li>
+                                <li class="ShowForAdminOnly d-none"><a href="/home/AudienceReport">Audience Report</a></li>
+                                <li class="ShowForAdminOnly d-none"><a href="/home/CampaignReport">Campaign Report</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item d-none ShowForAdmin">
+                            <a class="nav-link">Vast Settings</a>
+                            <ul class="submenu">
+                                <li class="ShowForAdminOnly d-none"><a href="/home/sampleplayer">Vast Player</a></li>
+                                <li class="ShowForAdmin d-none"><a href="/home/vastvalidator">Vast Validator</a></li>
+                                <li class="ShowForAdmin d-none"><a href="/home/GenerateVast">Generate Vast Xml</a></li>
+                                <li class="ShowForAdminOnly d-none"><a href="/home/VastApiLog">Vast API Log</a></li>
+                            </ul>
+                        </li>
+                       @*  <li class="nav-item d-none ShowForUser">
+                            <a class="nav-link" href="/home/maindashboard">Home</a>
+                        </li> *@
+                        <li class="nav-item d-none ShowForWabcUser">
+                            <a class="nav-link" id="menuShowDashboard">Show Dashboard</a>
+                        </li>
+                        <li class="nav-item d-none ShowForUser">
+                            <a class="nav-link" href="/home/streamdashboard">Stream Dashboard</a>
+                        </li>
+                        <li class="nav-item d-none ShowForUser">
+                            <a class="nav-link" id="menuStationClock">Station Clock</a>
+                        </li>
+                        @* <li class="nav-item">
+                            <a class="nav-link" href="/home/campaignmanagement">Campaign Management</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/home/shows">Shows</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/home/testvastversion">Test Vast Version</a>
+                        </li> *@
+                    </ul>
+                </div>
+                <div class="d-flex gap-4 align-items-center">
+                    <div class="dropdown ms-4">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarLightDropdownMenuLink" role="button"
+                           data-bs-toggle="dropdown" aria-expanded="false">
+                            <div class="user_name">
+                                <div class="lh-1 d-flex align-items-center">
+                                    <i class="bi bi-person me-2 fs-5"></i>
+                                    <span id="HeaderUserName">User</span>
+                                </div>
+                            </div>
+                        </a>
+
+                        <ul class="dropdown-menu dropdown-menu-light" aria-labelledby="navbarLightDropdownMenuLink">
+                            <li id="btnLogout"><a class="dropdown-item" href="javascript: void(0);">Logout</a></li>
+                        </ul>
+                    </div>
+
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+        <!-- End: Top header -->
+
+        <div class="content-section">
+
+            <!-- Start: Content section for child -->
+            @RenderBody()
+            <!-- End: Content section for child -->
+        </div>
+    </main>
+</body>
+<script src="~/assets/js/bootstrap.js"></script>
+<script src="~/assets/js/datatables.min.js"></script>
+<script src="~/assets/js/comboTreePlugin.js"></script>
+<script src="~/assets/js/choices.js"></script>
+<script src="~/assets/js/form-repeater.min.js"></script>
+<script src="~/assets/js/sweetalert2.min.js"></script>
+<script src="https://cdn.ckeditor.com/ckeditor5/38.0.0/classic/ckeditor.js"></script>
+<!--Js Logics-->
+<script src="~/assets/js/jslogics/layout.js"></script>
+<script src="~/assets/js/jslogics/constdata.js"></script>
+@RenderSection("Scripts", required: false)
+</html>

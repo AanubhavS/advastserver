@@ -1,0 +1,13 @@
+﻿<VAST version="2.0">
+	<Ad id="error">
+		<InLine>
+			<AdSystem>MyAdServer</AdSystem>
+			<AdTitle>Error Ad</AdTitle>
+			<Error><![CDATA[https://yourdomain.com/vast/error/100]]></Error>
+			<Impression><![CDATA[]]></Impression>
+			<Creatives>
+				<Creative/>
+			</Creatives>
+		</InLine>
+	</Ad>
+</VAST>

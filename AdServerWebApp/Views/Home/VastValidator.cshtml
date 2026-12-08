@@ -1,0 +1,44 @@
+﻿
+@{
+    ViewData["Title"] = "VastValidator";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container p-4">
+    <h2 class="mb-3">Vast Validator</h2>
+
+    <!-- File Input and Upload Button -->
+    <div class="row mb-3">
+        <div class="col-3">
+            <label class="form-label" for="fileInput">Select XML File</label>
+            <input type="file" class="form-control" id="fileInput" accept=".xml" />
+        </div>
+        <div class="col-2 d-flex align-items-end">
+            <button class="btn btn-primary btn-sm" id="uploadBtn">Validate XML</button>
+        </div>
+    </div>
+
+    <!-- Filename and Error -->
+    <div class="row mb-3">
+        <div class="col-5">
+          
+            <div id="filenameWrapper" hidden>
+                <label>Filename: </label>
+                <span id="uploadfilename"></span>
+            </div>
+        </div>
+    </div>
+    <input type="hidden" id="filePath" />
+    
+    <!-- XML Validator Button -->
+    <div class="row mb-3">
+        <div class="col-2">
+            <button class="btn btn-primary btn-sm d-none" id="xmlvalidatorbutton">XML Validator</button>
+        </div>
+    </div>
+    <div class="card p-4 mb-3" id="errorWrapper" hidden>
+        <h6 class="fw-bold">Errors <small id="vastVersion" class="ms-2"></small></h6>
+         <div id="errorList"></div>
+    </div>
+</div>
+<script src="~/assets/js/jslogics/vastvalidator.js"></script>

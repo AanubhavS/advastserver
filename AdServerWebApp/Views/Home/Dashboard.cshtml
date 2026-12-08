@@ -1,0 +1,190 @@
+﻿@{
+    ViewData["Title"] = "StreamDashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .small-box {
+        border-radius: 0.5rem;
+        position: relative;
+        display: block;
+        box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.2);
+        color: #fff;
+        overflow: hidden;
+    }
+
+        .small-box .inner h3 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .small-box .inner {
+            padding: 10px;
+        }
+
+        .small-box p {
+            font-size: 0.99rem;
+        }
+
+        .small-box .small-box-icon {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            z-index: 0;
+            height: 70px;
+            font-size: 70px;
+            color: rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s linear;
+        }
+
+        .small-box .icon svg {
+            width: 40px;
+            height: 40px;
+        }
+
+    .small-box-footer {
+        position: relative;
+        z-index: 10;
+        display: block;
+        padding: 5px 0;
+        text-align: center;
+        background-color: rgba(0, 0, 0, 0.07);
+    }
+
+        .small-box-footer:hover {
+            background-color: rgba(0, 0, 0, 0.1);
+        }
+
+            .small-box-footer:hover .small-box-icon {
+                width: 50px;
+                height: 50px;
+                transition: width 0.2s ease, height 0.2s ease;
+            }
+
+    .chart-container {
+        position: relative;
+        height: 200px;
+        width: 100%;
+    }
+</style>
+<div class="container-fluid p-4">
+    <h2 class="main_title mb-4 text-white">Dashboard</h2>
+    <div class="row g-4 mb-4">
+        <div class="col-md-3 col-sm-6">
+            <div class="small-box text-white" style="background:#0798fa">
+                <div class="inner p-3">
+                    <h3>150</h3>
+                    <p>Active Campaign</p>
+                </div>
+                <svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="small-box-icon ">
+                    <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10
+                        0c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9
+                        2-2-.9-2-2-2zM7.82 12l.94 2h7.45c.75
+                        0 1.41-.41 1.75-1.03L21 6H5.21l-.94-2H0v2h2l3.6
+                        7.59-1.35 2.44C3.52 16.37 4.48 18 6 18h12v-2H6.42c-.14
+                        0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75
+                        0 1.41-.41 1.75-1.03L21 6H5.21z" />
+                </svg>
+                <a href="/home/streamdashboard" class="small-box-footer text-white text-decoration-underline">
+                    Go to Stream Dashboard
+                </a>
+            </div>
+        </div>
+        <!-- Streams -->
+        <div class="col-md-3 col-sm-6">
+            <div class="small-box text-bg-success">
+                <div class="inner p-3">
+                    <h3>53</h3>
+                    <p>Streams</p>
+                </div>
+                <svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="small-box-icon ">
+                    <path d="M3 17h2v-7H3v7zm4 0h2V7H7v10zm4
+                        0h2v-4h-2v4zm4 0h2V4h-2v13zm4 0h2v-9h-2v9z" />
+                </svg>
+                <a href="/home/streamdashboard" class="small-box-footer text-white text-decoration-underline">
+                    Go to Stream Dashboard
+                </a>
+            </div>
+        </div>
+
+        <!-- Total User -->
+        <div class="col-md-3 col-sm-6">
+            <div class="small-box text-white bg-warning">
+                <div class="inner p-3">
+                    <h3>44</h3>
+                    <p>Total User</p>
+                </div>
+                <svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="small-box-icon ">
+                    <path d="M6.25 6.375a4.125 4.125 0 118.25 0 4.125 4.125 0 01-8.25 0zM3.25 19.125a7.125 7.125 0 0114.25 0v.003l-.001.119a.75.75 0 01-.363.63 13.067 13.067 0 01-6.761 1.873c-2.472 0-4.786-.684-6.76-1.873a.75.75 0 01-.364-.63l-.001-.122zM19.75 7.5a.75.75 0 00-1.5 0v2.25H16a.75.75 0 000 1.5h2.25v2.25a.75.75 0 001.5 0v-2.25H22a.75.75 0 000-1.5h-2.25V7.5z"></path>
+                </svg>
+                <a href="/home/streamdashboard" class="small-box-footer text-white text-decoration-underline">
+                    Go to Stream Dashboard
+                </a>
+            </div>
+        </div>
+        <!-- Total Shows -->
+        <div class="col-md-3 col-sm-6">
+            <div class="small-box text-bg-danger">
+                <div class="inner p-3">
+                    <h3>65</h3>
+                    <p>Total Shows</p>
+                </div>
+                <svg class="small-box-icon" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path clip-rule="evenodd" fill-rule="evenodd" d="M2.25 13.5a8.25 8.25 0 018.25-8.25.75.75 0 01.75.75v6.75H18a.75.75 0 01.75.75 8.25 8.25 0 01-16.5 0z"></path>
+                    <path clip-rule="evenodd" fill-rule="evenodd" d="M12.75 3a.75.75 0 01.75-.75 8.25 8.25 0 018.25 8.25.75.75 0 01-.75.75h-7.5a.75.75 0 01-.75-.75V3z"></path>
+                </svg>
+                <a href="/home/showdashboard" class="small-box-footer text-white text-decoration-underline">
+                    Go to Show Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+    <!-- Charts -->
+    <div class="row">
+        <!-- Line Chart -->
+        <div class="col-lg-6 mb-4">
+            <div class="card bg-dark text-white h-100">
+                <div class="card-body">
+                    <h5 class="card-title mb-5">Campaign</h5>
+                    <div class="chart-container mt-2">
+                        <canvas id="lineChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bar Chart -->
+        <div class="col-lg-6 mb-4">
+            <div class="card bg-dark text-white h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <h5 class="card-title">Monetize Analysis</h5>
+                        <a href="#" class="text-info">View Report</a>
+                    </div>
+                    <h6 class="fw-bold mt-1">$18,230.00</h6>
+                    <div class="d-flex justify-content-between mb-2">
+                        <p class="mb-1">Sales Over Time</p>
+                        <p class="text-success mb-2">↑ 33.1% Since Past Year</p>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="barChart"></canvas>
+                    </div>
+                    <div class="mt-3 d-flex justify-content-end align-items-center gap-3">
+                        <span class="d-flex align-items-center">
+                            <span><i class="bi bi-square-fill me-1" style="color: #42a5f5;"></i></span>
+                            <span class="text-white">Last year</span>
+                        </span>
+                        <span class="d-flex align-items-center">
+                            <span> <i class="bi bi-square-fill me-1" style="color: #4caf50;"></i></span>
+                            <span class="text-white">This year</span>
+                        </span>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="~/assets/js/jslogics/dashboard.js"></script>
